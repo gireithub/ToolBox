@@ -1,7 +1,8 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module
+# Updated: 2026-12-02 17:57
 # Upstream URL: https://whatshub.top/module/fanqie.module
 #!name=番茄小说
-#!desc=番茄小说去广告
+#!desc=番茄小说去广告 [2026-12-02 17:57]
 
 [Rule]
 DOMAIN,p6-ad-sign.byteimg.com,REJECT

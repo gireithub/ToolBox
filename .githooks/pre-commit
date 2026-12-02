@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Git pre-commit hook to maintain update timestamps in ToolBox files.
+
+Target scope:
+  - Configuration/*.ini
+  - Rules/*.list
+  - Modules/*.module, Modules/*.sgmodule (excluding external #!url= modules)
+
+Behavior:
+  - Adds/updates `# Updated: YYYY-MM-DD HH:MM` (local time)
+  - For modules, also appends/updates ` [YYYY-MM-DD HH:MM]` at the end of `#!desc=`
+  - Preserves upstream `#!date=` metadata untouched
+  - Skips refreshing modified files whose only staged diff is the timestamp itself
+  - Handles partial staging safely without staging unstaged hunks
+  - Set SKIP_TIMESTAMP_HOOK=1 to bypass
+"""
+
+import datetime
+import glob
+import os
+import re
+import subprocess
+import sys
+from typing import List, Optional, Tuple
+
+REPO_URL_MARKER = "gireithub/ToolBox"
+
+UPDATED_LINE_RE = re.compile(
+    r"^# Updated:\s*\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}(?::\d{2})?)?\s*$"
+)
+URL_HEADER_RE = re.compile(r"^#!url=(.*)$")
+DESC_HEADER_RE = re.compile(r"^#!desc=(.*)$")
+DESC_TS_SUFFIX_RE = re.compile(
+    r"\s*\[\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}(?::\d{2})?)?\]\s*$"
+)
+SECTION_RE = re.compile(r"^\[.+\]\s*$")
+
+
+def run_git(
+    args: List[str], input_bytes: Optional[bytes] = None, check: bool = True
+) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git"] + args,
+        input=input_bytes,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=check,
+    )
+
+
+def get_repo_root() -> str:
+    return run_git(["rev-parse", "--show-toplevel"]).stdout.decode("utf-8").strip()
+
+
+def is_module_path(rel_path: str) -> bool:
+    return rel_path.startswith("Modules/") and (
+        rel_path.endswith(".module") or rel_path.endswith(".sgmodule")
+    )
+
+
+def is_candidate_path(rel_path: str) -> bool:
+    if rel_path.startswith("Configuration/") and rel_path.endswith(".ini"):
+        return True
+    if rel_path.startswith("Rules/") and rel_path.endswith(".list"):
+        return True
+    if is_module_path(rel_path):
+        return True
+    return False
+
+
+def is_external_module(text: str) -> bool:
+    for line in text.splitlines():
+        if SECTION_RE.match(line):
+            break
+        m = URL_HEADER_RE.match(line)
+        if m:
+            url = m.group(1).strip()
+            return REPO_URL_MARKER.lower() not in url.lower()
+    return False
+
+
+def should_track_file(rel_path: str, text: str) -> bool:
+    if not is_candidate_path(rel_path):
+        return False
+    if is_module_path(rel_path) and is_external_module(text):
+        return False
+    return True
+
+
+def detect_newline(lines: List[str]) -> str:
+    for line in lines:
+        if line.endswith("\r\n"):
+            return "\r\n"
+        if line.endswith("\n"):
+            return "\n"
+    return "\n"
+
+
+def split_line_ending(line: str) -> Tuple[str, str]:
+    if line.endswith("\r\n"):
+        return line[:-2], "\r\n"
+    if line.endswith("\n"):
+        return line[:-1], "\n"
+    return line, ""
+
+
+def has_valid_timestamps(text: str, module: bool) -> bool:
+    has_updated = False
+    has_desc_line = False
+    has_desc_ts = False
+
+    for line in text.splitlines():
+        if SECTION_RE.match(line):
+            break
+        if UPDATED_LINE_RE.match(line):
+            has_updated = True
+        if module:
+            m = DESC_HEADER_RE.match(line)
+            if m:
+                has_desc_line = True
+                if DESC_TS_SUFFIX_RE.search(m.group(1)):
+                    has_desc_ts = True
+
+    if not has_updated:
+        return False
+    if module and has_desc_line and not has_desc_ts:
+        return False
+    return True
+
+
+def strip_timestamps(text: str, module: bool) -> str:
+    lines = text.splitlines(keepends=True)
+    result: List[str] = []
+    in_header = True
+
+    for line in lines:
+        body, nl = split_line_ending(line)
+        if SECTION_RE.match(body):
+            in_header = False
+
+        if in_header and UPDATED_LINE_RE.match(body):
+            continue
+
+        if in_header and module:
+            m = DESC_HEADER_RE.match(body)
+            if m:
+                cleaned_desc = DESC_TS_SUFFIX_RE.sub("", m.group(1))
+                result.append(f"#!desc={cleaned_desc}{nl}")
+                continue
+
+        result.append(line)
+
+    return "".join(result)
+
+
+def apply_timestamp(text: str, timestamp: str, module: bool) -> str:
+    lines = text.splitlines(keepends=True)
+    default_nl = detect_newline(lines)
+
+    updated_found = False
+    in_header = True
+    out: List[str] = []
+
+    for line in lines:
+        body, nl = split_line_ending(line)
+        if SECTION_RE.match(body):
+            in_header = False
+
+        if in_header and UPDATED_LINE_RE.match(body):
+            if not updated_found:
+                out.append(f"# Updated: {timestamp}{nl or default_nl}")
+                updated_found = True
+            continue
+
+        if in_header and module:
+            m = DESC_HEADER_RE.match(body)
+            if m:
+                cleaned_desc = DESC_TS_SUFFIX_RE.sub("", m.group(1)).rstrip()
+                out.append(f"#!desc={cleaned_desc} [{timestamp}]{nl}")
+                continue
+
+        out.append(line)
+
+    if not updated_found:
+        new_line = f"# Updated: {timestamp}{default_nl}"
+        if module and out and out[0].startswith("#!"):
+            if not out[0].endswith(("\n", "\r\n")):
+                out[0] = out[0] + default_nl
+            out.insert(1, new_line)
+        else:
+            out.insert(0, new_line)
+
+    return "".join(out)
+
+
+def get_staged_files() -> List[str]:
+    proc = run_git(["diff", "--cached", "--name-only", "--diff-filter=ACM", "-z"])
+    raw = proc.stdout.decode("utf-8")
+    return [p for p in raw.split("\0") if p]
+
+
+def get_index_entry(rel_path: str) -> Tuple[str, bytes]:
+    ls_proc = run_git(["ls-files", "--stage", "--", rel_path])
+    ls_out = ls_proc.stdout.decode("utf-8").strip()
+    mode = ls_out.split()[0]
+    blob = run_git(["show", f":{rel_path}"]).stdout
+    return mode, blob
+
+
+def get_head_blob(rel_path: str) -> Optional[bytes]:
+    proc = run_git(["show", f"HEAD:{rel_path}"], check=False)
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def stage_blob(rel_path: str, mode: str, data: bytes) -> None:
+    oid = (
+        run_git(["hash-object", "-w", "--stdin"], input_bytes=data)
+        .stdout.decode("utf-8")
+        .strip()
+    )
+    run_git(["update-index", "--cacheinfo", f"{mode},{oid},{rel_path}"])
+
+
+def run_pre_commit() -> int:
+    if os.environ.get("SKIP_TIMESTAMP_HOOK") == "1":
+        return 0
+
+    repo_root = get_repo_root()
+    os.chdir(repo_root)
+
+    staged_files = get_staged_files()
+    if not staged_files:
+        return 0
+
+    now_ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    updated_files: List[str] = []
+
+    for rel_path in staged_files:
+        if not is_candidate_path(rel_path):
+            continue
+
+        mode, staged_bytes = get_index_entry(rel_path)
+        try:
+            staged_text = staged_bytes.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+
+        if not should_track_file(rel_path, staged_text):
+            continue
+
+        module = is_module_path(rel_path)
+        head_bytes = get_head_blob(rel_path)
+
+        if head_bytes is not None:
+            try:
+                head_text = head_bytes.decode("utf-8")
+                if (
+                    has_valid_timestamps(staged_text, module)
+                    and strip_timestamps(head_text, module)
+                    == strip_timestamps(staged_text, module)
+                ):
+                    continue
+            except UnicodeDecodeError:
+                pass
+
+        new_staged_text = apply_timestamp(staged_text, now_ts, module)
+        if new_staged_text == staged_text:
+            continue
+
+        new_staged_bytes = new_staged_text.encode("utf-8")
+
+        wt_bytes = None
+        if os.path.exists(rel_path):
+            with open(rel_path, "rb") as f:
+                wt_bytes = f.read()
+
+        if wt_bytes == staged_bytes:
+            with open(rel_path, "wb") as f:
+                f.write(new_staged_bytes)
+            run_git(["add", "--", rel_path])
+        else:
+            stage_blob(rel_path, mode, new_staged_bytes)
+            if wt_bytes is not None:
+                try:
+                    wt_text = wt_bytes.decode("utf-8")
+                    new_wt_text = apply_timestamp(wt_text, now_ts, module)
+                    with open(rel_path, "wb") as f:
+                        f.write(new_wt_text.encode("utf-8"))
+                except UnicodeDecodeError:
+                    pass
+
+        updated_files.append(rel_path)
+
+    if updated_files:
+        print(
+            f"[pre-commit] Updated timestamp ({now_ts}) in {len(updated_files)} file(s): "
+            + ", ".join(updated_files)
+        )
+
+    return 0
+
+
+def run_backfill_git() -> int:
+    repo_root = get_repo_root()
+    os.chdir(repo_root)
+
+    patterns = [
+        "Configuration/*.ini",
+        "Rules/*.list",
+        "Modules/*.module",
+        "Modules/*.sgmodule",
+    ]
+    candidates: List[str] = []
+    for pat in patterns:
+        candidates.extend(sorted(glob.glob(pat)))
+
+    updated = 0
+    for rel_path in candidates:
+        with open(rel_path, "rb") as f:
+            raw = f.read()
+        text = raw.decode("utf-8")
+        if not should_track_file(rel_path, text):
+            print(f"[skip] {rel_path} (external #!url)")
+            continue
+
+        proc = run_git(
+            ["log", "-1", "--format=%cd", "--date=format:%Y-%m-%d %H:%M", "--", rel_path],
+            check=False,
+        )
+        ts = proc.stdout.decode("utf-8").strip()
+        if not ts:
+            ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+
+        module = is_module_path(rel_path)
+        new_text = apply_timestamp(text, ts, module)
+        if new_text != text:
+            with open(rel_path, "wb") as f:
+                f.write(new_text.encode("utf-8"))
+            print(f"[backfill] {rel_path} -> {ts}")
+            updated += 1
+
+    print(f"Done. Backfilled {updated} file(s).")
+    return 0
+
+
+def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "--backfill-git":
+        return run_backfill_git()
+    return run_pre_commit()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

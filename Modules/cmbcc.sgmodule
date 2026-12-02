@@ -1,7 +1,8 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/cmbcc.sgmodule
+# Updated: 2026-12-02 17:57
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/Z/%E6%8E%8C%E4%B8%8A%E7%94%9F%E6%B4%BB/cmbcc.sgmodule
 #!name=掌上生活 - CMBCC
-#!desc=掌上生活-招商银行信用卡
+#!desc=掌上生活-招商银行信用卡 [2026-12-02 17:57]
 #!openUrl=https://apps.apple.com/app/id398453262
 #!bundleId=com.cmbchina.cmblife
 #!author=zirawell[https://github.com/zirawell]

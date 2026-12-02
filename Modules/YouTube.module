@@ -1,5 +1,6 @@
 #!name=YouTube
-#!desc=Universal YouTube & YouTube Music enhancer — ad/blocking, PiP/background, captions & lyrics translation. / 适用于 YouTube & YouTube Music：广告屏蔽、画中画/后台、字幕与歌词翻译
+# Updated: 2026-12-02 19:04
+#!desc=Universal YouTube & YouTube Music enhancer — ad/blocking, PiP/background, captions & lyrics translation. / 适用于 YouTube & YouTube Music：广告屏蔽、画中画/后台、字幕与歌词翻译 [2026-12-02 19:04]
 #!arguments=captionLang:off, lyricLang:off, blockUpload:true, blockImmersive:false, blockShorts:true, debug:false
 #!arguments-desc=
 # English:
@@ -11,7 +12,6 @@
 #  - debug: true/false for verbose logs
 #
 # 中文说明（参数与上方对应）：
-#  - 2026-12-02 update
 #  - 字幕翻译语言 (captionLang)：填写 Google 翻译语言代码，或填 off 关闭
 #  - 歌词翻译语言 (lyricLang)：填写 Google 翻译语言代码，或填 off 关闭
 #  - 屏蔽上传按钮 (blockUpload)：true/false

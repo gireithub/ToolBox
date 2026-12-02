@@ -1,7 +1,8 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.sgmodule
+# Updated: 2026-12-02 17:57
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/P/%E6%8B%BC%E5%A4%9A%E5%A4%9A/pdd.sgmodule
 #!name=拼多多 - PDD
-#!desc=拼多多 - 多多买菜，百亿补贴
+#!desc=拼多多 - 多多买菜，百亿补贴 [2026-12-02 17:57]
 #!openUrl=https://apps.apple.com/app/id1044283059
 #!bundleId=com.xunmeng.pinduoduo
 #!author=zirawell[https://github.com/zirawell]

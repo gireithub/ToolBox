@@ -1,7 +1,8 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.sgmodule
+# Updated: 2026-12-02 17:57
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/M/%E7%BE%8E%E5%9B%A2/meituan.sgmodule
 #!name=美团 - MEITUAN
-#!desc=美团-美好生活小帮手
+#!desc=美团-美好生活小帮手 [2026-12-02 17:57]
 #!openUrl=https://apps.apple.com/app/id423084029
 #!bundleId=com.meituan.imeituan
 #!author=zirawell[https://github.com/zirawell]

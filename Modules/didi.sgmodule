@@ -1,7 +1,8 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/didi.sgmodule
+# Updated: 2026-12-02 17:57
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/D/%E6%BB%B4%E6%BB%B4%E5%87%BA%E8%A1%8C/didi.sgmodule
 #!name=滴滴出行 - DIDI
-#!desc=滴滴出行 - 打车骑车顺风车火车票租车代驾送货
+#!desc=滴滴出行 - 打车骑车顺风车火车票租车代驾送货 [2026-12-02 17:57]
 #!openUrl=https://apps.apple.com/app/id554499054
 #!bundleId=com.xiaojukeji.didi
 #!author=zirawell[https://github.com/zirawell]

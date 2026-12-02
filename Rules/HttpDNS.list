@@ -1,3 +1,4 @@
+# Updated: 2026-12-02 17:57
 # HttpDNS 拦截列表（防止客户端通过 IP 直连命中底部 GEOIP,CN,DIRECT 从而绕过模块 MITM）
 
 # 百度系
