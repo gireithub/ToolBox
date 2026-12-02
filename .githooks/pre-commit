@@ -8,8 +8,12 @@ Target scope:
 
 Behavior:
   - Adds/updates `# Updated: YYYY-MM-DD HH:MM` (local time)
-  - For modules, also appends/updates ` [YYYY-MM-DD HH:MM]` at the end of `#!desc=`
-  - Preserves upstream `#!date=` metadata untouched
+    - In .ini / .list: Line 1
+    - In .module / .sgmodule: placed AFTER all `#!...` metadata lines so
+      Shadowrocket always parses `#!name=` and `#!desc=` cleanly
+  - For modules, appends/updates compact version ` vYYMMDD.HHMM` on `#!name=`
+    (e.g. `#!name=掌上生活 v261202.1915`), keeping `#!desc=` purely descriptive
+    and preserving upstream `#!date=` metadata untouched
   - Skips refreshing modified files whose only staged diff is the timestamp itself
   - Handles partial staging safely without staging unstaged hunks
   - Set SKIP_TIMESTAMP_HOOK=1 to bypass
@@ -29,10 +33,8 @@ UPDATED_LINE_RE = re.compile(
     r"^# Updated:\s*\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}(?::\d{2})?)?\s*$"
 )
 URL_HEADER_RE = re.compile(r"^#!url=(.*)$")
-DESC_HEADER_RE = re.compile(r"^#!desc=(.*)$")
-DESC_TS_SUFFIX_RE = re.compile(
-    r"\s*\[\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}(?::\d{2})?)?\]\s*$"
-)
+NAME_HEADER_RE = re.compile(r"^#!name=(.*)$")
+NAME_VER_SUFFIX_RE = re.compile(r"\s+v\d{6}\.\d{4}\s*$")
 SECTION_RE = re.compile(r"^\[.+\]\s*$")
 
 
@@ -50,6 +52,12 @@ def run_git(
 
 def get_repo_root() -> str:
     return run_git(["rev-parse", "--show-toplevel"]).stdout.decode("utf-8").strip()
+
+
+def format_short_version(timestamp: str) -> str:
+    """Convert 'YYYY-MM-DD HH:MM' to 'vYYMMDD.HHMM'."""
+    dt = datetime.datetime.strptime(timestamp, "%Y-%m-%d %H:%M")
+    return dt.strftime("v%y%m%d.%H%M")
 
 
 def is_module_path(rel_path: str) -> bool:
@@ -104,26 +112,69 @@ def split_line_ending(line: str) -> Tuple[str, str]:
     return line, ""
 
 
+def find_module_updated_insert_index(lines: List[str]) -> int:
+    """Return a safe insertion index for `# Updated:` AFTER all `#!...` lines.
+
+    If `#!arguments-desc=` is the last metadata header, skip past its contiguous
+    `#` comment lines as well so we never break the arguments description block.
+    """
+    first_section = len(lines)
+    last_meta = -1
+    for i, line in enumerate(lines):
+        body, _ = split_line_ending(line)
+        if SECTION_RE.match(body):
+            first_section = i
+            break
+        if body.startswith("#!"):
+            last_meta = i
+
+    if last_meta == -1:
+        return 0
+
+    idx = last_meta + 1
+    last_meta_body, _ = split_line_ending(lines[last_meta])
+    if last_meta_body.startswith("#!arguments-desc="):
+        while idx < first_section:
+            body, _ = split_line_ending(lines[idx])
+            if body.startswith("#") and not body.startswith("#!"):
+                idx += 1
+            else:
+                break
+
+    # Skip a single separating blank line if present before existing header comments
+    if idx < first_section:
+        body, _ = split_line_ending(lines[idx])
+        if body.strip() == "":
+            idx += 1
+
+    return idx
+
+
 def has_valid_timestamps(text: str, module: bool) -> bool:
     has_updated = False
-    has_desc_line = False
-    has_desc_ts = False
+    has_name_line = False
+    has_name_ver = False
+    seen_updated = False
 
     for line in text.splitlines():
         if SECTION_RE.match(line):
             break
+        if module and seen_updated and line.startswith("#!"):
+            # `# Updated:` appeared before a `#!` directive — invalid placement
+            return False
         if UPDATED_LINE_RE.match(line):
             has_updated = True
+            seen_updated = True
         if module:
-            m = DESC_HEADER_RE.match(line)
+            m = NAME_HEADER_RE.match(line)
             if m:
-                has_desc_line = True
-                if DESC_TS_SUFFIX_RE.search(m.group(1)):
-                    has_desc_ts = True
+                has_name_line = True
+                if NAME_VER_SUFFIX_RE.search(m.group(1)):
+                    has_name_ver = True
 
     if not has_updated:
         return False
-    if module and has_desc_line and not has_desc_ts:
+    if module and has_name_line and not has_name_ver:
         return False
     return True
 
@@ -142,10 +193,10 @@ def strip_timestamps(text: str, module: bool) -> str:
             continue
 
         if in_header and module:
-            m = DESC_HEADER_RE.match(body)
+            m = NAME_HEADER_RE.match(body)
             if m:
-                cleaned_desc = DESC_TS_SUFFIX_RE.sub("", m.group(1))
-                result.append(f"#!desc={cleaned_desc}{nl}")
+                cleaned_name = NAME_VER_SUFFIX_RE.sub("", m.group(1))
+                result.append(f"#!name={cleaned_name}{nl}")
                 continue
 
         result.append(line)
@@ -156,37 +207,52 @@ def strip_timestamps(text: str, module: bool) -> str:
 def apply_timestamp(text: str, timestamp: str, module: bool) -> str:
     lines = text.splitlines(keepends=True)
     default_nl = detect_newline(lines)
+    short_ver = format_short_version(timestamp) if module else ""
+
+    # Determine the last `#!...` line index in the header (for module safety)
+    last_meta_idx = -1
+    if module:
+        for i, line in enumerate(lines):
+            body, _ = split_line_ending(line)
+            if SECTION_RE.match(body):
+                break
+            if body.startswith("#!"):
+                last_meta_idx = i
 
     updated_found = False
     in_header = True
     out: List[str] = []
 
-    for line in lines:
+    for i, line in enumerate(lines):
         body, nl = split_line_ending(line)
         if SECTION_RE.match(body):
             in_header = False
 
         if in_header and UPDATED_LINE_RE.match(body):
+            # For modules, drop misplaced `# Updated:` lines that appear before `#!...`
+            if module and i < last_meta_idx:
+                continue
             if not updated_found:
                 out.append(f"# Updated: {timestamp}{nl or default_nl}")
                 updated_found = True
             continue
 
         if in_header and module:
-            m = DESC_HEADER_RE.match(body)
+            m = NAME_HEADER_RE.match(body)
             if m:
-                cleaned_desc = DESC_TS_SUFFIX_RE.sub("", m.group(1)).rstrip()
-                out.append(f"#!desc={cleaned_desc} [{timestamp}]{nl}")
+                cleaned_name = NAME_VER_SUFFIX_RE.sub("", m.group(1)).rstrip()
+                out.append(f"#!name={cleaned_name} {short_ver}{nl}")
                 continue
 
         out.append(line)
 
     if not updated_found:
         new_line = f"# Updated: {timestamp}{default_nl}"
-        if module and out and out[0].startswith("#!"):
-            if not out[0].endswith(("\n", "\r\n")):
-                out[0] = out[0] + default_nl
-            out.insert(1, new_line)
+        if module:
+            insert_idx = find_module_updated_insert_index(out)
+            if insert_idx > 0 and not out[insert_idx - 1].endswith(("\n", "\r\n")):
+                out[insert_idx - 1] = out[insert_idx - 1] + default_nl
+            out.insert(insert_idx, new_line)
         else:
             out.insert(0, new_line)
 
@@ -194,7 +260,7 @@ def apply_timestamp(text: str, timestamp: str, module: bool) -> str:
 
 
 def get_staged_files() -> List[str]:
-    proc = run_git(["diff", "--cached", "--name-only", "--diff-filter=ACM", "-z"])
+    proc = run_git(["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"])
     raw = proc.stdout.decode("utf-8")
     return [p for p in raw.split("\0") if p]
 

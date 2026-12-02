@@ -1,6 +1,6 @@
-#!name=YouTube
-# Updated: 2026-12-02 19:04
-#!desc=Universal YouTube & YouTube Music enhancer — ad/blocking, PiP/background, captions & lyrics translation. / 适用于 YouTube & YouTube Music：广告屏蔽、画中画/后台、字幕与歌词翻译 [2026-12-02 19:04]
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module
+#!name=YouTube v261202.1920
+#!desc=去广告、画中画/后台、字幕与歌词翻译
 #!arguments=captionLang:off, lyricLang:off, blockUpload:true, blockImmersive:false, blockShorts:true, debug:false
 #!arguments-desc=
 # English:
@@ -19,6 +19,7 @@
 #  - 屏蔽Shorts按钮 (blockShorts)：true/false
 #  - 启用调试模式 (debug)：true/false
 
+# Updated: 2026-12-02 19:20
 # Origin Authors: @DivineEngine, @app2smile, @Maasea, @VirgilClyne
 # Merged/refined by: @ddgksf2013, translated/refined for shadowrocket by @deezertidal and others
 # Upstream Reference (YT-Premium-V1): https://raw.githubusercontent.com/YanbingJiang/Shadowrocket_diy_rules/refs/heads/main/Modules/YT-Premium-V1.module

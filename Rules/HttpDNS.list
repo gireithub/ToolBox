@@ -1,4 +1,4 @@
-# Updated: 2026-12-02 17:57
+# Updated: 2026-12-02 19:20
 # HttpDNS 拦截列表（防止客户端通过 IP 直连命中底部 GEOIP,CN,DIRECT 从而绕过模块 MITM）
 
 # 百度系
@@ -22,7 +22,7 @@ DOMAIN,httpdns.n.netease.com
 IP-CIDR,119.29.29.98/31,no-resolve
 IP-CIDR,182.254.116.116/32,no-resolve
 
-# 小红书（mediacloud.xiaohongshu.com 交由 xiaohongshu.sgmodule 按 /api/httpdns/ 路径精准拦截，避免误杀正常媒体云业务）
+# 小红书（mediacloud.xiaohongshu.com 交由 xiaohongshu.module 按 /api/httpdns/ 路径精准拦截，避免误杀正常媒体云业务）
 DOMAIN,httpdns.xiaohongshu.com
 
 # 美团

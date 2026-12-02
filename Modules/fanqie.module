@@ -1,8 +1,9 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module
-# Updated: 2026-12-02 17:57
+#!name=番茄小说 v261202.1920
+#!desc=去除开屏与阅读页广告
+
+# Updated: 2026-12-02 19:20
 # Upstream URL: https://whatshub.top/module/fanqie.module
-#!name=番茄小说
-#!desc=番茄小说去广告 [2026-12-02 17:57]
 
 [Rule]
 DOMAIN,p6-ad-sign.byteimg.com,REJECT

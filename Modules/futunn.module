@@ -1,8 +1,6 @@
-#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/futunn.sgmodule
-# Updated: 2026-12-02 17:57
-# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/F/%E5%AF%8C%E9%80%94%E7%89%9B%E7%89%9B/futunn.sgmodule
-#!name=富途牛牛 - FUTUNN
-#!desc=Futubull-Easy Investment [2026-12-02 17:57]
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/futunn.module
+#!name=富途牛牛 v261202.1920
+#!desc=去除开屏与信息流广告
 #!openUrl=https://apps.apple.com/app/id592031984
 #!bundleId=cn.futu.FutuTraderPhone
 #!author=zirawell[https://github.com/zirawell]
@@ -12,6 +10,9 @@
 #!homepage=https://github.com/zirawell/R-Store/tree/main/Rule/Surge/README.md
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/futunn.png
 #!date=2025-07-18
+
+# Updated: 2026-12-02 19:20
+# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/F/%E5%AF%8C%E9%80%94%E7%89%9B%E7%89%9B/futunn.sgmodule
 
 [URL Rewrite]
 ^https?:\/\/api\.futunn\.com\/v\d\/ad - reject

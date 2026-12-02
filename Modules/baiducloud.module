@@ -1,10 +1,11 @@
-#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/baiducloud.sgmodule
-# Updated: 2026-12-02 17:57
-# Upstream URL: https://yfamilys.com/module/baiducloud.sgmodule
-#!name=百度云加速
-#!desc=百度云倍速播放 [2026-12-02 17:57]
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/baiducloud.module
+#!name=百度云 v261202.1920
+#!desc=解锁视频倍速播放
 #!author=NobyDa
 #!icon=https://raw.githubusercontent.com/deezertidal/private/main/icons/baiducloud.png
+
+# Updated: 2026-12-02 19:20
+# Upstream URL: https://yfamilys.com/module/baiducloud.sgmodule
 
 [MITM]
 hostname = %APPEND% pan.baidu.com

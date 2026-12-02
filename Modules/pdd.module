@@ -1,8 +1,6 @@
-#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.sgmodule
-# Updated: 2026-12-02 17:57
-# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/P/%E6%8B%BC%E5%A4%9A%E5%A4%9A/pdd.sgmodule
-#!name=拼多多 - PDD
-#!desc=拼多多 - 多多买菜，百亿补贴 [2026-12-02 17:57]
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module
+#!name=拼多多 v261202.1920
+#!desc=去除开屏与弹窗广告
 #!openUrl=https://apps.apple.com/app/id1044283059
 #!bundleId=com.xunmeng.pinduoduo
 #!author=zirawell[https://github.com/zirawell]
@@ -12,6 +10,9 @@
 #!homepage=https://github.com/zirawell/R-Store/tree/main/Rule/Surge/README.md
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/pdd.png
 #!date=2026-07-25
+
+# Updated: 2026-12-02 19:20
+# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/P/%E6%8B%BC%E5%A4%9A%E5%A4%9A/pdd.sgmodule
 
 [Rule]
 ;IP-CIDR, 81.69.208.12/32, REJECT, no-resolve, pre-matching

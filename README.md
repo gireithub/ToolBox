@@ -6,6 +6,23 @@ My ShadowRocket Config: [MyConfig](https://raw.githubusercontent.com/gireithub/T
 2. 代理变换网络：[ProxyChange.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/ProxyChange.list) 
 3. HttpDNS 拦截：[HttpDNS.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/HttpDNS.list) 
 
+## 模块列表（Modules）
+
+1. YouTube：[YouTube.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module) — 去广告、画中画/后台、字幕与歌词翻译
+2. 支付宝小程序：[alipayAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/alipayAdBlock.module) — 拦截支付宝小程序广告（需清缓存生效）
+3. 百度云：[baiducloud.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/baiducloud.module) — 解锁视频倍速播放
+4. 掌上生活：[cmbcc.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/cmbcc.module) — 去除开屏与信息流广告
+5. 滴滴出行：[didi.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/didi.module) — 去除开屏与页面广告
+6. 番茄小说：[fanqie.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module) — 去除开屏与阅读页广告
+7. 富途牛牛：[futunn.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/futunn.module) — 去除开屏与信息流广告
+8. 闲鱼：[goofish.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/goofish.module) — 去除开屏与信息流广告
+9. 美团：[meituan.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module) — 去除开屏与页面广告
+10. 拼多多：[pdd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module) — 去除开屏与弹窗广告
+11. 淘宝：[taobao.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/taobao.module) — 去除开屏与信息流广告
+12. 云闪付：[unionpay.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/unionpay.module) — 去除开屏与弹窗广告
+13. 微信小程序：[wechatAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module) — 拦截微信小程序广告（需清缓存生效）
+14. 小红书：[xiaohongshu.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/xiaohongshu.module) — 去除开屏与信息流广告
+
 # 重要声明
 
 - 禁止在中国大陆的任何平台传播此项目！
