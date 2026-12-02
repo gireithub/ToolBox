@@ -1,4 +1,5 @@
-#!url=https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/Z/%E6%8E%8C%E4%B8%8A%E7%94%9F%E6%B4%BB/cmbcc.sgmodule
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/cmbcc.sgmodule
+# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/Z/%E6%8E%8C%E4%B8%8A%E7%94%9F%E6%B4%BB/cmbcc.sgmodule
 #!name=掌上生活 - CMBCC
 #!desc=掌上生活-招商银行信用卡
 #!openUrl=https://apps.apple.com/app/id398453262
@@ -12,20 +13,20 @@
 #!date=2026-10-01
 
 [Rule]
-DOMAIN, applog.paas.cmbchina.com, REJECT, extended-matching, pre-matching
+DOMAIN, applog.paas.cmbchina.com, REJECT
 
 [URL Rewrite]
-^https?:\/\/intellicc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.(?>AdWork|QueryMultipleAds) - reject
+^https?:\/\/intellicc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.(?:AdWork|QueryMultipleAds) - reject
 ^https?:\/\/intellicc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.render\.api\.render\/getDynamicDataSec - reject
 ^https?:\/\/.*mbasecc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.preloadService\/preload - reject
 ^https?:\/\/.*mbasecc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec - reject
 ^https?:\/\/.*mbasecc\.\w+\.cmbchina\.com\/Edge\/api\/mlife\.mbase\.appWidget\.api\.WidgetGatewayControllerApi\/executeWidgetJobs - reject
 
-[Body Rewrite]
-http-response ^https?:\/\/res\.cc\.cmbimg\.com\/fsp\/File\/ClientFacePublic\/\w+\.DAT$ widget widget0
+# Shadowrocket 不支持 Surge 5 的 [Body Rewrite]，已注释并同步从 [MITM] 移除高风险域名 res.cc.cmbimg.com
+# [Body Rewrite]
+# http-response ^https?:\/\/res\.cc\.cmbimg\.com\/fsp\/File\/ClientFacePublic\/\w+\.DAT$ widget widget0
 
 [Map Local]
-# ⚠️域名[res.cc.cmbimg.com]可能会导致App端部分功能无法使用，请自行选择是否需要
 ^https?:\/\/mars\.ccc\.cmbchina\.com\/MarsReceiver data-type=json data="{}" status-code=200
 ^https?:\/\/marscc\.bcs\.cmbchina\.com\/MarsReceiver data-type=json data="{}" status-code=200
 ^https?:\/\/contentcc\.bcs\.cmbchina\.com\/Edge\/api\/contentpublisher\.api\.UserFeedsControllerApi\/query data-type=json data="{}" status-code=200
@@ -34,4 +35,4 @@ http-response ^https?:\/\/res\.cc\.cmbimg\.com\/fsp\/File\/ClientFacePublic\/\w+
 ^https?:\/\/yummy2web01-edge-dmz\.bcs\.cmbchina\.com\/Edge\/api\/cmscampaign\.api\.HomeActivityClientControllerApi\/activityClientPartake data-type=json data="{}" status-code=200
 
 [MITM]
-hostname= %APPEND% res.cc.cmbimg.com, mars.ccc.cmbchina.com, marscc.bcs.cmbchina.com, contentcc.bcs.cmbchina.com, intellicc.*.cmbchina.com, *mbasecc.*.cmbchina.com, interactivecc.*.cmbchina.com, yummy2web01-edge-dmz.bcs.cmbchina.com
+hostname = %APPEND% mars.ccc.cmbchina.com, marscc.bcs.cmbchina.com, contentcc.bcs.cmbchina.com, intellicc.*.cmbchina.com, *mbasecc.*.cmbchina.com, interactivecc.*.cmbchina.com, yummy2web01-edge-dmz.bcs.cmbchina.com

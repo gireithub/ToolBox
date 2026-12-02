@@ -1,4 +1,5 @@
-#!url=https://whatshub.top/module/fanqie.module
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module
+# Upstream URL: https://whatshub.top/module/fanqie.module
 #!name=番茄小说
 #!desc=番茄小说去广告
 
@@ -26,7 +27,8 @@ DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
 DOMAIN-SUFFIX,bytegoofy.com,REJECT
-DOMAIN-SUFFIX,bytedance.com,REJECT
+# 注释掉整域名 bytedance.com 拦截，避免误杀抖音/飞书等字节系 App 正常业务
+# DOMAIN-SUFFIX,bytedance.com,REJECT
 IP-CIDR,49.71.37.101/32,REJECT,no-resolve
 IP-CIDR,117.71.105.23/32,REJECT,no-resolve
 IP-CIDR,218.94.207.205/32,REJECT,no-resolve
@@ -51,4 +53,5 @@ IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 ^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ - reject
 
 [MITM]
-hostname = %APPEND% *.pangolin-sdk-toutiao.com, *.pstatp.com, *.pglstatp-toutiao.com, *.snssdk.com, *.byteimg.com, *default.ixigua.com
+# 已移除 *.pglstatp-toutiao.com（上方 [Rule] 已整域名 REJECT，无需 MITM）
+hostname = %APPEND% *.pangolin-sdk-toutiao.com, *.pstatp.com, *.snssdk.com, *.byteimg.com, *default.ixigua.com

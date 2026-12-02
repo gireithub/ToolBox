@@ -21,8 +21,7 @@ DOMAIN,httpdns.n.netease.com
 IP-CIDR,119.29.29.98/31,no-resolve
 IP-CIDR,182.254.116.116/32,no-resolve
 
-# 小红书
-DOMAIN,mediacloud.xiaohongshu.com
+# 小红书（mediacloud.xiaohongshu.com 交由 xiaohongshu.sgmodule 按 /api/httpdns/ 路径精准拦截，避免误杀正常媒体云业务）
 DOMAIN,httpdns.xiaohongshu.com
 
 # 美团

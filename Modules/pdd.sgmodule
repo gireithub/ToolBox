@@ -1,4 +1,5 @@
-#!url=https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/P/%E6%8B%BC%E5%A4%9A%E5%A4%9A/pdd.sgmodule
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.sgmodule
+# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/P/%E6%8B%BC%E5%A4%9A%E5%A4%9A/pdd.sgmodule
 #!name=拼多多 - PDD
 #!desc=拼多多 - 多多买菜，百亿补贴
 #!openUrl=https://apps.apple.com/app/id1044283059
@@ -31,18 +32,18 @@
 ;IP-CIDR, 101.226.152.0/24, REJECT, no-resolve, pre-matching
 ;IP-CIDR, 180.97.42.0/24, REJECT, no-resolve, pre-matching
 ;IP-CIDR, 212.129.220.0/24, REJECT, no-resolve, pre-matching
-DOMAIN, titan.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, apm.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, ta-a.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, ta.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, th-a.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, th-b.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, th.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, ta.yangkeduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, th.yangkeduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, meta.yangkeduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, meta.pinduoduo.com, REJECT, extended-matching, pre-matching
-DOMAIN, m.pinduoduo.net, REJECT, extended-matching, pre-matching
+DOMAIN, titan.pinduoduo.com, REJECT
+DOMAIN, apm.pinduoduo.com, REJECT
+DOMAIN, ta-a.pinduoduo.com, REJECT
+DOMAIN, ta.pinduoduo.com, REJECT
+DOMAIN, th-a.pinduoduo.com, REJECT
+DOMAIN, th-b.pinduoduo.com, REJECT
+DOMAIN, th.pinduoduo.com, REJECT
+DOMAIN, ta.yangkeduo.com, REJECT
+DOMAIN, th.yangkeduo.com, REJECT
+DOMAIN, meta.yangkeduo.com, REJECT
+DOMAIN, meta.pinduoduo.com, REJECT
+DOMAIN, m.pinduoduo.net, REJECT
 ;DOMAIN, promotion.pddpic.com, REJECT, extended-matching, pre-matching
 ;DOMAIN, promotion-1.pddpic.com, REJECT, extended-matching, pre-matching
 ;DOMAIN, promotion-2.pddpic.com, REJECT, extended-matching, pre-matching
@@ -70,8 +71,8 @@ DOMAIN, m.pinduoduo.net, REJECT, extended-matching, pre-matching
 ^https?:\/\/api\.pinduoduo\.com\/api\/pdd_live_moore_main_lego data-type=json data="{}" status-code=200
 
 [Script]
-pdd = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
-pdd = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/\w+\/hub,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+pdd-1 = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+pdd-2 = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/\w+\/hub,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
 
 [MITM]
-hostname= %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com
+hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com

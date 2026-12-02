@@ -1,4 +1,5 @@
-#!url=https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/Y/%E4%BA%91%E9%97%AA%E4%BB%98/unionpay.sgmodule
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/unionpay.sgmodule
+# Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/Y/%E4%BA%91%E9%97%AA%E4%BB%98/unionpay.sgmodule
 #!name=云闪付 - 95516
 #!desc=云闪付-银行业统一移动支付App
 #!openUrl=https://apps.apple.com/app/id600273928
@@ -12,13 +13,14 @@
 #!date=2025-07-08
 
 [Rule]
-DOMAIN, switch.cup.com.cn, REJECT, extended-matching, pre-matching
-DOMAIN, ads.cup.com.cn, REJECT, extended-matching, pre-matching
-DOMAIN, analytics.95516.com, REJECT, extended-matching, pre-matching
-DOMAIN, tysdk.95516.com, REJECT, extended-matching, pre-matching
+DOMAIN, switch.cup.com.cn, REJECT
+DOMAIN, ads.cup.com.cn, REJECT
+DOMAIN, analytics.95516.com, REJECT
+DOMAIN, tysdk.95516.com, REJECT
 
 [URL Rewrite]
 ^https?:\/\/wallet\.95516\.com(:10533)?\/s\/wl\/icon\/large\/1 - reject
 
 [MITM]
-hostname= %APPEND% wallet.95516.com
+# 若云闪付因证书校验（SSL Pinning）无法打开或支付异常，请关闭本模块
+hostname = %APPEND% wallet.95516.com, wallet.95516.com:10533
