@@ -21,6 +21,7 @@
 
 # Origin Authors: @DivineEngine, @app2smile, @Maasea, @VirgilClyne
 # Merged/refined by: @ddgksf2013, translated/refined for shadowrocket by @deezertidal and others
+# Upstream Reference (YT-Premium-V1): https://raw.githubusercontent.com/YanbingJiang/Shadowrocket_diy_rules/refs/heads/main/Modules/YT-Premium-V1.module
 
 [Rule]
 # 擋 QUIC 讓流量回到 TCP 以便 MITM；必須用 REJECT-NO-DROP：
