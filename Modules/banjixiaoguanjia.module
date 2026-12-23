@@ -1,0 +1,78 @@
+#!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/banjixiaoguanjia.module
+#!name=班级小管家 v261223.1552
+#!desc=去除开屏与第三方聚合广告 SDK（需重启 App 生效）
+#!tag=去广告
+#!basedOn=iOS
+
+# Updated: 2026-12-23 15:52
+
+[Rule]
+# 班级小管家自家日志与异常上报
+DOMAIN,log.banjixiaoguanjia.com,REJECT
+DOMAIN,sentry.banjixiaoguanjia.com,REJECT
+
+# 穿山甲 Pangle - 字节广告（关键字匹配覆盖全部数字/字母备用域）
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+
+# 优量汇 - 腾讯广告
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+
+# 快手联盟 - 快手广告（精确匹配防误杀快手主业务）
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN,open.e.kuaishou.com,REJECT
+
+# 泛为 DSP - 聚合广告
+DOMAIN-SUFFIX,fancyapi.com,REJECT
+DOMAIN-SUFFIX,fancydsp.com,REJECT
+
+# 华夏乐游 - 广告变现（精确匹配防误杀游戏业务）
+DOMAIN-SUFFIX,ad.gameley.com,REJECT
+DOMAIN,sspassets.gameley.com,REJECT
+
+# 1RTB - 程序化广告
+DOMAIN-SUFFIX,1rtb.net,REJECT
+DOMAIN-SUFFIX,1rtb.com,REJECT
+
+# 互裕科技 RichMob - 聚合广告
+DOMAIN-SUFFIX,richmob.cn,REJECT
+
+# 彗星 HX SDK - 广告投放与上报
+DOMAIN-SUFFIX,dashisx.com,REJECT
+
+# 顺畅智行 - 聚合广告
+DOMAIN-SUFFIX,shunchangzhixing.com,REJECT
+
+# 旺脉 Wangmai - 广告变现
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+
+# 易量跃动 InnoAds - 聚合广告
+DOMAIN-SUFFIX,innoads.cn,REJECT
+
+# 极准广告 SDK
+DOMAIN-SUFFIX,hzjizhun.cn,REJECT
+
+# 上海领页广告 SDK
+DOMAIN-SUFFIX,shanghailingye.cn,REJECT
+
+# 66mobi - 广告追踪
+DOMAIN-SUFFIX,66mobi.com,REJECT
+
+# 智点秘境 - 广告素材
+DOMAIN-SUFFIX,zhidianmijin.top,REJECT
+
+# 易点天下 FunsData - 广告归因分析
+DOMAIN-SUFFIX,funsdata.com.cn,REJECT
+
+# 以下为大厂跨 App 风控/设备指纹域（本身不下发广告，全局拦截易误杀抖音/飞书/番茄/快手/腾讯系登录风控），默认注释备选
+;DOMAIN,mssdk.volces.com,REJECT
+;DOMAIN,gdfp.gifshow.com,REJECT
+;DOMAIN,tdid.m.qq.com,REJECT
+
+# 以下域名属公共 CDN、IP 查询或友盟云服务，全局拦截易误杀其他 App，默认注释备选
+;DOMAIN,cnlogs.umengcloud.com,REJECT
+;DOMAIN,www.3322.org,REJECT
+;DOMAIN,s3plus.meituan.net,REJECT
+;DOMAIN,ilce.alicdn.com,REJECT
+;DOMAIN,contentcenter-drcn.dbankcdn.cn,REJECT

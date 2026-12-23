@@ -1,5 +1,5 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module
-#!name=微信小程序 v261202.1920
+#!name=微信小程序 v261223.1552
 #!desc=拦截微信小程序广告（需清缓存生效）
 #!author=zirawell[https://github.com/zirawell]
 #!tag=去广告
@@ -9,7 +9,7 @@
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/Filter/AdBlock.png
 #!date=2026-10-09 09:42:09
 
-# Updated: 2026-12-02 19:20
+# Updated: 2026-12-23 15:52
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/All/wechatAdBlock.sgmodule
 
 [Rule]
@@ -32,6 +32,13 @@ DOMAIN, smarket.dian.so, REJECT
 DOMAIN, tracker-prd.aldi.com.cn, REJECT
 DOMAIN-SUFFIX, ad.duoduo.link, REJECT
 DOMAIN-SUFFIX, wxsmsdy.video.qq.com, REJECT
+# [Local Custom] 微信官方流量主/小程序广告素材域名（同步上游时保留；精准拦截防泛杀 wxs.qq.com，若个别小程序“看广告解锁”异常可单独注释 wxa.wxs.qq.com）
+DOMAIN, wxa.wxs.qq.com, REJECT
+DOMAIN, wximg.wxs.qq.com, REJECT
+DOMAIN, wxsmw.wxs.qq.com, REJECT
+DOMAIN, wxsnsdy.wxs.qq.com, REJECT
+DOMAIN, wxsnsdythumb.wxs.qq.com, REJECT
+# [/Local Custom]
 
 [URL Rewrite]
 ^https?:\/\/m\.mallcoo\.cn\/api\/content\/Ads - reject

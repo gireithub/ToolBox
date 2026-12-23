@@ -1,4 +1,4 @@
-# Updated: 2025-11-30 08:18
+# Updated: 2026-12-23 15:52
 # 直连列表
 
 # 工具类
@@ -16,6 +16,9 @@ DOMAIN-SUFFIX,ejoy365.com
 DOMAIN-SUFFIX,aboboo.com
 # 高德
 DOMAIN-SUFFIX,amap.com
+# 班级小管家
+DOMAIN-SUFFIX,banjixiaoguanjia.com
+DOMAIN-SUFFIX,welife001.com
 # 停车平台
 DOMAIN-SUFFIX,bolink.club
 DOMAIN-SUFFIX,hikparking.com 
