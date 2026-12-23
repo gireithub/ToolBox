@@ -1,11 +1,12 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module
-#!name=番茄小说 v261223.2119
-#!desc=去除开屏与阅读页广告、拦截日志上报，番茄业务直连
+#!name=番茄小说 v261223.2128
+#!desc=去除开屏与阅读页广告、拦截短剧视频流与日志上报，番茄业务直连
 
-# Updated: 2026-12-23 21:19
+# Updated: 2026-12-23 21:28
 # Upstream Reference: https://whatshub.top/module/fanqie.module
 # 说明：实测 api*.fqnovel.com 使用 Cronet 网络栈并启用 SSL Pinning，开启 MITM 会导致 TLS 握手失败（App 提示「加载失败」），
-# 故非越狱 iOS 纯网络层无法通过解密改写响应体来隐藏底部「短剧」Tab 或「继续观看」悬浮小窗；本模块专注精准去广告、日志拦截与业务直连。
+# 故非越狱 iOS 纯网络层无法通过解密改写响应体来隐藏底部「短剧」Tab 或「继续观看」悬浮小窗；
+# 本模块通过拦截 *-video/drama/playlet*.fqnovelvod.com 阻断短剧视频流与预加载，同时保留 fqnovelaudio.com 与非视频 fqnovelvod.com 直连以保障听书功能正常。
 
 [Rule]
 # 挡 QUIC 让番茄小说流量回退到 TCP（使用 REJECT-NO-DROP 避免静默丢包卡顿）
@@ -19,11 +20,17 @@ DOMAIN,mon3-misc-hl.fqnovel.com,REJECT
 DOMAIN,mon-hl.fqnovel.com,REJECT
 DOMAIN,mon.fqnovel.com,REJECT
 
+# ======= 番茄小说短剧/视频流拦截（仅拦截 video/drama/playlet 子域，保留听书音频流） ======= #
+AND,((DOMAIN-SUFFIX,fqnovelvod.com), (DOMAIN-KEYWORD,video)),REJECT
+AND,((DOMAIN-SUFFIX,fqnovelvod.com), (DOMAIN-KEYWORD,drama)),REJECT
+AND,((DOMAIN-SUFFIX,fqnovelvod.com), (DOMAIN-KEYWORD,playlet)),REJECT
+
 # ======= 字节系精准广告、穿山甲 SDK 与埋点上报（不整域拦截共享业务域，避免误杀抖音/飞书/豆包/剪映） ======= #
 AND,((DOMAIN-SUFFIX,zijieapi.com), (DOMAIN-KEYWORD,ads)),REJECT
 AND,((DOMAIN-SUFFIX,byteimg.com), (DOMAIN-KEYWORD,ad-sign)),REJECT
 DOMAIN,applog.zijieapi.com,REJECT
 DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
 DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN,dig.bdurl.net,REJECT
