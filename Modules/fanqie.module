@@ -1,35 +1,14 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module
-#!name=番茄小说 v261223.2052
-#!desc=去广告、隐藏短剧/小窗/多余入口，番茄业务直连
-#!arguments=blockShortDramaTab:true, blockFloatWindow:true, blockTopVideoTabs:true, blockShortDramaRank:true, blockListenTab:false, blockAds:true, blockWelfare:true, blockRecommend:true, debug:false
-#!arguments-desc=
-# English:
-#  - blockShortDramaTab: true/false to hide bottom Short Drama tab
-#  - blockFloatWindow: true/false to hide floating "Continue Watching" mini-window
-#  - blockTopVideoTabs: true/false to hide top "Drama" & "Video" channel tabs
-#  - blockShortDramaRank: true/false to hide "Short Drama Rank" tab
-#  - blockListenTab: true/false to hide top "Audiobook" channel tab
-#  - blockAds: true/false to strip splash, reading page, and feed ads
-#  - blockWelfare: true/false to hide welfare/coin/activity popups and pendants
-#  - blockRecommend: true/false to strip bookshelf/profile recommendations and e-commerce/live cards
-#  - debug: true/false to log matched fqnovel API endpoints & keys for MITM inspection
-#
-# 中文说明（参数与上方对应）：
-#  - 屏蔽底部短剧 Tab (blockShortDramaTab)：true/false
-#  - 屏蔽继续观看悬浮小窗 (blockFloatWindow)：true/false
-#  - 屏蔽顶部看剧/视频频道 (blockTopVideoTabs)：true/false
-#  - 屏蔽榜单短剧榜 (blockShortDramaRank)：true/false
-#  - 屏蔽顶部听书频道 (blockListenTab)：true/false
-#  - 净化接口广告 (blockAds)：true/false（开屏/阅读页/信息流广告）
-#  - 屏蔽福利与活动浮窗 (blockWelfare)：true/false（领金币/弹窗/悬浮球）
-#  - 屏蔽推荐流与电商直播 (blockRecommend)：true/false（书架/我的页推荐、电商直播推广）
-#  - 启用调试模式 (debug)：true/false（开启后在脚本日志输出接口与字段探针信息）
+#!name=番茄小说 v261223.2119
+#!desc=去除开屏与阅读页广告、拦截日志上报，番茄业务直连
 
-# Updated: 2026-12-23 20:52
+# Updated: 2026-12-23 21:19
 # Upstream Reference: https://whatshub.top/module/fanqie.module
+# 说明：实测 api*.fqnovel.com 使用 Cronet 网络栈并启用 SSL Pinning，开启 MITM 会导致 TLS 握手失败（App 提示「加载失败」），
+# 故非越狱 iOS 纯网络层无法通过解密改写响应体来隐藏底部「短剧」Tab 或「继续观看」悬浮小窗；本模块专注精准去广告、日志拦截与业务直连。
 
 [Rule]
-# 挡 QUIC 让番茄小说流量回退到 TCP 以便 MITM 生效（使用 REJECT-NO-DROP 避免静默丢包卡顿）
+# 挡 QUIC 让番茄小说流量回退到 TCP（使用 REJECT-NO-DROP 避免静默丢包卡顿）
 AND,((DOMAIN-SUFFIX,fqnovel.com), (PROTOCOL,UDP)),REJECT-NO-DROP
 
 # ======= 番茄小说专属日志与监控上报（必须位于下方 DIRECT 之前） ======= #
@@ -40,9 +19,11 @@ DOMAIN,mon3-misc-hl.fqnovel.com,REJECT
 DOMAIN,mon-hl.fqnovel.com,REJECT
 DOMAIN,mon.fqnovel.com,REJECT
 
-# ======= 字节系精准广告与穿山甲 SDK（不整域拦截共享业务域，避免误杀抖音/飞书/豆包/剪映） ======= #
+# ======= 字节系精准广告、穿山甲 SDK 与埋点上报（不整域拦截共享业务域，避免误杀抖音/飞书/豆包/剪映） ======= #
 AND,((DOMAIN-SUFFIX,zijieapi.com), (DOMAIN-KEYWORD,ads)),REJECT
 AND,((DOMAIN-SUFFIX,byteimg.com), (DOMAIN-KEYWORD,ad-sign)),REJECT
+DOMAIN,applog.zijieapi.com,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
 DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN,dig.bdurl.net,REJECT
@@ -63,8 +44,7 @@ DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
 DOMAIN,api.iegadp.qq.com,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
-# 已移除宽泛的 DOMAIN-KEYWORD,zijieapi / DOMAIN-SUFFIX,bytegoofy.com / DOMAIN-SUFFIX,bytedance.com
-# 亦不整域拦截共享业务域 ecombdapi.com / ecombdimg.com / webcast.*，番茄内推广改由脚本响应层过滤
+# 已移除宽泛的 DOMAIN-KEYWORD,zijieapi / DOMAIN-SUFFIX,bytegoofy.com / DOMAIN-SUFFIX,bytedance.com，避免误杀其他字节系 App
 IP-CIDR,49.71.37.101/32,REJECT,no-resolve
 IP-CIDR,117.71.105.23/32,REJECT,no-resolve
 IP-CIDR,218.94.207.205/32,REJECT,no-resolve
@@ -75,6 +55,7 @@ IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 # ======= 番茄小说正常业务直连（位于上方 REJECT 之后） ======= #
 DOMAIN-SUFFIX,fqnovel.com,DIRECT
 DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+DOMAIN-SUFFIX,fqnovelstatic.com,DIRECT
 DOMAIN-SUFFIX,fqnovelaudio.com,DIRECT
 DOMAIN-SUFFIX,fqnovelvod.com,DIRECT
 DOMAIN-SUFFIX,byteimg.com,DIRECT
@@ -94,10 +75,6 @@ DOMAIN-SUFFIX,byteimg.com,DIRECT
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image - reject
 ^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ - reject
 
-[Script]
-# Phase 1: 响应体净化 + debug 接口探针（待真机确认 api*.fqnovel.com MITM 可解密后进一步收窄正则并补全字段）
-fanqie.response = type=http-response,pattern=^https?:\/\/api[^\/]*\.fqnovel\.com\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Scripts/fanqie.js,argument="{"blockShortDramaTab":"{{{blockShortDramaTab}}}","blockFloatWindow":"{{{blockFloatWindow}}}","blockTopVideoTabs":"{{{blockTopVideoTabs}}}","blockShortDramaRank":"{{{blockShortDramaRank}}}","blockListenTab":"{{{blockListenTab}}}","blockAds":"{{{blockAds}}}","blockWelfare":"{{{blockWelfare}}}","blockRecommend":"{{{blockRecommend}}}","debug":"{{{debug}}}"}"
-
 [MITM]
-# 仅解密 api*.fqnovel.com（避开长连接 frontier* 与封面 CDN fqnovelpic.com）；如遇 SSL Pinning 请移除 api*.fqnovel.com
-hostname = %APPEND% api*.fqnovel.com, *.pstatp.com, *.snssdk.com, *.byteimg.com, *default.ixigua.com
+# 切勿加入 api*.fqnovel.com（Cronet SSL Pinning 会导致 App 加载失败）
+hostname = %APPEND% *.pstatp.com, *.snssdk.com, *.byteimg.com, *default.ixigua.com

@@ -1,4 +1,4 @@
-# Updated: 2026-12-23 20:52
+# Updated: 2026-12-23 21:19
 # 直连列表
 
 # 工具类
@@ -31,8 +31,12 @@ IP-CIDR,10.28.200.254/32,no-resolve
 # 番茄小说
 DOMAIN-SUFFIX,fqnovel.com
 DOMAIN-SUFFIX,fqnovelpic.com
+DOMAIN-SUFFIX,fqnovelstatic.com
 DOMAIN-SUFFIX,fqnovelaudio.com
 DOMAIN-SUFFIX,fqnovelvod.com
+# 字节系静态资源 CDN
+DOMAIN-SUFFIX,bytegecko.com
+DOMAIN-SUFFIX,bytemaimg.com
 # 咸鱼
 DOMAIN-SUFFIX,goofish.com
 # 上海市肺科医院

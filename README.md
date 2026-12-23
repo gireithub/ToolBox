@@ -15,7 +15,7 @@ My ShadowRocket Config: [MyConfig](https://raw.githubusercontent.com/gireithub/T
 5. 掌上生活：[cmbcc.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/cmbcc.module) — 去除开屏与信息流广告
 6. 滴滴出行：[didi.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/didi.module) — 去除开屏与页面广告
 7. 浩辰CAD看图王：[DWG-FastView.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/DWG-FastView.module) — 去除开屏广告、视频广告与横幅广告
-8. 番茄小说：[fanqie.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module) — 去广告、隐藏短剧/小窗/多余入口，番茄业务直连
+8. 番茄小说：[fanqie.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module) — 去除开屏与阅读页广告、拦截日志上报，番茄业务直连
 9. 富途牛牛：[futunn.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/futunn.module) — 去除开屏与信息流广告
 10. 闲鱼：[goofish.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/goofish.module) — 去除开屏与信息流广告
 11. 美团：[meituan.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module) — 去除开屏与页面广告
