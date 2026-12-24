@@ -1,6 +1,6 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module
-#!name=YouTube v261224.1614
-#!desc=极简高性能去广告、画中画与后台播放（仅解密 youtubei.googleapis.com，跳过视频流 MITM 与冷启动冗余接口）
+#!name=YouTube v261224.1631
+#!desc=高性能去广告、画中画与锁屏后台播放（逼退 Onesie 加密广告流，零第三方 Worker 中转）
 #!arguments=blockUpload:true, blockShorts:true, debug:false
 #!arguments-desc=
 # English:
@@ -13,22 +13,29 @@
 #  - 屏蔽Shorts按钮 (blockShorts)：true/false
 #  - 启用调试模式 (debug)：true/false（日常保持 false 以避免日志拖慢响应）
 
-# Updated: 2026-12-24 16:14
+# Updated: 2026-12-24 16:31
 # Origin Authors: @DivineEngine, @app2smile, @Maasea, @VirgilClyne
-# 性能优化说明：
-#   1. 移除 *.googlevideo.com / www.youtube.com / s.youtube.com 的 MITM 与旧版重写，视频流与首页预览直通不经 TLS 加解密
+# 优化说明：
+#   1. 原生 [Map Local] 精准对 Onesie (initplayback.+&ack) 与广告 (initplayback.+&oad) 返回空 200，
+#      强制 App 毫秒级退回 youtubei/v1/player 由本地脚本去广告并注入画中画/锁屏后台播放（不经第三方 Worker）
 #   2. 修复 argument 布尔值引号 Bug（避免 "false" 字符串被 JS 判定为 truthy 导致全程开启 debug 日志）
-#   3. 移除冷启动并发触发的 account/get_setting 接口，降低 App 启动与首页刷新延迟
-#   4. 配合主配置将 YouTube 单独分流至低延迟节点（如 XTLS-GCP-HK），大幅缩短 requires-body 整包缓冲耗时
+#   3. 保留 account/get_setting 以确保锁屏后台播放完整生效，剔除无用的 www.youtube.com / s.youtube.com MITM
+#   4. 配合主配置将 YouTube 单独分流至低延迟节点（XTLS-GCP-HK），大幅缩短 requires-body 整包缓冲耗时
 
 [Rule]
-# 仅阻断 youtubei.googleapis.com 的 UDP/QUIC 使其回退至 TCP 以便 MITM；使用 REJECT-NO-DROP 避免静默丢包卡顿
+# 阻断 googlevideo.com 与 youtubei.googleapis.com 的 UDP/QUIC 使其回退至 TCP 以便 MITM；使用 REJECT-NO-DROP 避免静默丢包卡顿
+AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT-NO-DROP
 AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT-NO-DROP
 
+[Map Local]
+# 精准逼退 Onesie 加密起播流（&ack）与广告初始化流（&oad），退回 v1/player 彻底清除首次 5 秒贴片与伴生赞助商广告
+^https?:\/\/[_\w-]+\.googlevideo\.com\/initplayback.+&ack.* data-type=text data="" status-code=200
+^https?:\/\/[_\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
+
 [Script]
-# Unified response script for youtubei v1 endpoints (browse|next|player|search|reel/reel_watch_sequence|guide|get_watch)
-youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|get_watch))(\?(.*))?$,requires-body=1,max-size=2097152,timeout=10,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"off","blockUpload":{{{blockUpload}}},"blockImmersive":false,"blockShorts":{{{blockShorts}}},"debug":{{{debug}}}}"
+# Unified response script for youtubei v1 endpoints (browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch)
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=2097152,timeout=10,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"off","blockUpload":{{{blockUpload}}},"blockImmersive":false,"blockShorts":{{{blockShorts}}},"debug":{{{debug}}}}"
 
 [MITM]
-# 仅解密核心 API 域名，彻底卸下 *.googlevideo.com 视频流加解密开销
-hostname = %APPEND% youtubei.googleapis.com
+# 排除 redirector*.googlevideo.com 并剔除无用的 www.youtube.com / s.youtube.com
+hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, youtubei.googleapis.com

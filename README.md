@@ -17,7 +17,7 @@
 
 > 所有自维护带 `[Script]` 模块均已配置合理的 `max-size` 与 `timeout` 内存/超时上限，防止 iOS VPN 扩展因大响应体缓存触发 OOM 闪退。
 
-1. YouTube：[YouTube.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module) — 极简高性能去广告、画中画与后台播放（仅解密 `youtubei.googleapis.com`，修复隐形 debug 参数并配合低延迟分流）
+1. YouTube：[YouTube.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module) — 高性能去广告、画中画与锁屏后台播放（原生 `[Map Local]` 逼退 Onesie 首次贴片与赞助商广告、修复隐形 debug 参数并配合低延迟分流）
 2. 支付宝小程序：[alipayAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/alipayAdBlock.module) — 拦截支付宝小程序广告（需清缓存生效）
 3. 百度云：[baiducloud.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/baiducloud.module) — 解锁视频倍速播放
 4. 班级小管家：[banjixiaoguanjia.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/banjixiaoguanjia.module) — 去除开屏与第三方聚合广告 SDK
