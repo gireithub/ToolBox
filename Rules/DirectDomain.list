@@ -1,5 +1,5 @@
-# Updated: 2026-12-24 18:48
-# 直连列表（单一真相源：已有专属模块/规则集管理的域名如番茄小说 fqnovel*、云闪付 95516.com 不在此重复）
+# Updated: 2026-12-24 19:34
+# 直连列表（单一真相源：仅保留未被 China_Domain.list / .cn / Lan.list / 专属模块覆盖，或被 gfw.txt 子域误命中的国内域名）
 
 # 工具类
 
@@ -14,8 +14,6 @@ DOMAIN-SUFFIX,95105888.com
 DOMAIN-SUFFIX,ejoy365.com
 # 英语听力
 DOMAIN-SUFFIX,aboboo.com
-# 高德
-DOMAIN-SUFFIX,amap.com
 # 班级小管家
 DOMAIN-SUFFIX,banjixiaoguanjia.com
 DOMAIN-SUFFIX,welife001.com
@@ -26,39 +24,17 @@ DOMAIN-SUFFIX,tzzntc.com
 # 图书馆
 DOMAIN-SUFFIX,dataesb.com
 DOMAIN-SUFFIX,51awifi.com
-IP-CIDR,123.157.166.1/32,no-resolve
-IP-CIDR,10.28.200.254/32,no-resolve
 # 字节系静态资源 CDN
-DOMAIN-SUFFIX,bytegecko.com
 DOMAIN-SUFFIX,bytemaimg.com
-# 闲鱼
-DOMAIN-SUFFIX,goofish.com
 # 上海市肺科医院
 DOMAIN-SUFFIX,ngarihealth.com
-# 影视
-DOMAIN-SUFFIX,sourl.cn
-DOMAIN-SUFFIX,teambition.com
-# 微信
-DOMAIN-SUFFIX,weixin.qq.com
-DOMAIN-SUFFIX,mp.weixin.qq.com
-DOMAIN-SUFFIX,servicewechat.com
-# 腾讯云 IM（修复 shortconn.im.qcloud.com 被上游列表误分流到代理导致的路由分裂）
+# 腾讯云 IM（修复 shortconn.im.qcloud.com 被上游 gfw.txt 误分流到代理导致的路由分裂）
 DOMAIN-SUFFIX,im.qcloud.com
 
 # 银行类
 
-# 我爱卡
-DOMAIN-SUFFIX,51credit.com
-# 交通银行
-DOMAIN-SUFFIX,bankcomm.com
-# 中国银行
-DOMAIN-SUFFIX,bankofchina.com
 # 银联商务
 DOMAIN-SUFFIX,chinaums.com
-# 招商银行
-DOMAIN-SUFFIX,cmbchina.com
-# 中信银行
-DOMAIN-SUFFIX,ecitic.com
 # 微脉商城
 DOMAIN-SUFFIX,myweimai.com
 # 工商银行
@@ -69,7 +45,5 @@ DOMAIN-SUFFIX,tzbank.com
 DOMAIN-SUFFIX,tztlcb.com
 # 微脉支付
 DOMAIN-SUFFIX,weimaipay.com
-# 银盛支付
-DOMAIN-SUFFIX,ysepay.com
 # 浙江农信银行
 DOMAIN-SUFFIX,zj96596.com

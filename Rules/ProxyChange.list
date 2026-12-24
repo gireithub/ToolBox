@@ -1,9 +1,4 @@
-# Updated: 2026-12-24 16:14
-# 代理改变列表（pan.baidu.com 已移回直连，Shadowrocket 直连同样支持 baiducloud.module 的 MITM）
-
-# Futu（已移除被 DOMAIN-SUFFIX,futunn.com / futufin.com 覆盖的冗余子域名）
-DOMAIN-SUFFIX,futunn.com
-DOMAIN-SUFFIX,moomoo.com
-DOMAIN-SUFFIX,futuholdings.com
-DOMAIN-SUFFIX,futuhk.com
-DOMAIN-SUFFIX,futufin.com
+# Updated: 2026-12-24 19:34
+# 代理变换列表（高优先级覆盖入口：用于将原本命中直连列表如 China_Domain.list / Microsoft.list 的特定域名临时拉回代理）
+# 示例：如需访问国际版 Bing，取消下行注释即可
+;DOMAIN-SUFFIX,bing.com
