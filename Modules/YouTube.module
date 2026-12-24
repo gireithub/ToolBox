@@ -1,54 +1,34 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module
-#!name=YouTube v261202.1920
-#!desc=去广告、画中画/后台、字幕与歌词翻译
-#!arguments=captionLang:off, lyricLang:off, blockUpload:true, blockImmersive:false, blockShorts:true, debug:false
+#!name=YouTube v261224.1614
+#!desc=极简高性能去广告、画中画与后台播放（仅解密 youtubei.googleapis.com，跳过视频流 MITM 与冷启动冗余接口）
+#!arguments=blockUpload:true, blockShorts:true, debug:false
 #!arguments-desc=
 # English:
-#  - captionLang: language code for caption translation or 'off'
-#  - lyricLang: language code for lyric translation or 'off'
 #  - blockUpload: true/false to hide upload button
-#  - blockImmersive: true/false to hide chapters/segments button
 #  - blockShorts: true/false to hide Shorts button
-#  - debug: true/false for verbose logs
+#  - debug: true/false for verbose logs (keep false for best performance)
 #
 # 中文说明（参数与上方对应）：
-#  - 字幕翻译语言 (captionLang)：填写 Google 翻译语言代码，或填 off 关闭
-#  - 歌词翻译语言 (lyricLang)：填写 Google 翻译语言代码，或填 off 关闭
 #  - 屏蔽上传按钮 (blockUpload)：true/false
-#  - 屏蔽选段按钮 (blockImmersive)：true/false
 #  - 屏蔽Shorts按钮 (blockShorts)：true/false
-#  - 启用调试模式 (debug)：true/false
+#  - 启用调试模式 (debug)：true/false（日常保持 false 以避免日志拖慢响应）
 
-# Updated: 2026-12-02 19:20
+# Updated: 2026-12-24 16:14
 # Origin Authors: @DivineEngine, @app2smile, @Maasea, @VirgilClyne
-# Merged/refined by: @ddgksf2013, translated/refined for shadowrocket by @deezertidal and others
-# Upstream Reference (YT-Premium-V1): https://raw.githubusercontent.com/YanbingJiang/Shadowrocket_diy_rules/refs/heads/main/Modules/YT-Premium-V1.module
+# 性能优化说明：
+#   1. 移除 *.googlevideo.com / www.youtube.com / s.youtube.com 的 MITM 与旧版重写，视频流与首页预览直通不经 TLS 加解密
+#   2. 修复 argument 布尔值引号 Bug（避免 "false" 字符串被 JS 判定为 truthy 导致全程开启 debug 日志）
+#   3. 移除冷启动并发触发的 account/get_setting 接口，降低 App 启动与首页刷新延迟
+#   4. 配合主配置将 YouTube 单独分流至低延迟节点（如 XTLS-GCP-HK），大幅缩短 requires-body 整包缓冲耗时
 
 [Rule]
-# 擋 QUIC 讓流量回到 TCP 以便 MITM；必須用 REJECT-NO-DROP：
-# 一般的 REJECT 短時間內觸發太多次會自動升級成 REJECT-DROP（靜默丟包），
-# YouTube 只能等 QUIC 逾時，導致「配置」模式下遲遲無法播放、重開小火箭才恢復
-AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT-NO-DROP
+# 仅阻断 youtubei.googleapis.com 的 UDP/QUIC 使其回退至 TCP 以便 MITM；使用 REJECT-NO-DROP 避免静默丢包卡顿
 AND,((DOMAIN,youtubei.googleapis.com), (PROTOCOL,UDP)),REJECT-NO-DROP
 
-[URL Rewrite]
-
-# ======= 视频广告请求 ======= #
-(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
-^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad - reject-200
-# ======= 通用广告请求 ======= #
-^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
-^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
-^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
-
-[Map Local]
-# 只對帶 &oad 的廣告 initplayback 請求回傳空的 200 回應（不影響正片 initplayback）
-^https?:\/\/[_\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data="" status-code=200
-
 [Script]
-# Unified response script for youtubei v1 endpoints (browse|next|player|search|reel/...|guide|account/get_setting|get_watch)
-youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"lyricLang":"{{{lyricLang}}}","captionLang":"{{{captionLang}}}","blockUpload":"{{{blockUpload}}}","blockImmersive":"{{{blockImmersive}}}","blockShorts":"{{{blockShorts}}}","debug":"{{{debug}}}"}"
+# Unified response script for youtubei v1 endpoints (browse|next|player|search|reel/reel_watch_sequence|guide|get_watch)
+youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|get_watch))(\?(.*))?$,requires-body=1,max-size=2097152,timeout=10,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js,argument="{"captionLang":"off","blockUpload":{{{blockUpload}}},"blockImmersive":false,"blockShorts":{{{blockShorts}}},"debug":{{{debug}}}}"
 
 [MITM]
-# Hostnames required for script/rewrites to operate
-hostname = %APPEND% -redirector*.googlevideo.com, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com
+# 仅解密核心 API 域名，彻底卸下 *.googlevideo.com 视频流加解密开销
+hostname = %APPEND% youtubei.googleapis.com

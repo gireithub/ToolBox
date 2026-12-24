@@ -1,8 +1,8 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module
-#!name=番茄小说 v261223.2128
+#!name=番茄小说 v261224.1614
 #!desc=去除开屏与阅读页广告、拦截短剧视频流与日志上报，番茄业务直连
 
-# Updated: 2026-12-23 21:28
+# Updated: 2026-12-24 16:14
 # Upstream Reference: https://whatshub.top/module/fanqie.module
 # 说明：实测 api*.fqnovel.com 使用 Cronet 网络栈并启用 SSL Pinning，开启 MITM 会导致 TLS 握手失败（App 提示「加载失败」），
 # 故非越狱 iOS 纯网络层无法通过解密改写响应体来隐藏底部「短剧」Tab 或「继续观看」悬浮小窗；
@@ -84,4 +84,6 @@ DOMAIN-SUFFIX,byteimg.com,DIRECT
 
 [MITM]
 # 切勿加入 api*.fqnovel.com（Cronet SSL Pinning 会导致 App 加载失败）
-hostname = %APPEND% *.pstatp.com, *.snssdk.com, *.byteimg.com, *default.ixigua.com
+# 已移除孤立 MITM *default.ixigua.com（上方 [Rule] 已整域 REJECT，无需解密）
+hostname = %APPEND% *.pstatp.com, *.snssdk.com, *.byteimg.com
+

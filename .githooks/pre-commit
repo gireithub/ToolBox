@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Git pre-commit hook to maintain update timestamps in ToolBox files.
+"""Git pre-commit hook to maintain update timestamps and run static anti-regression checks.
 
 Target scope:
   - Configuration/*.ini
@@ -7,6 +7,14 @@ Target scope:
   - Modules/*.module, Modules/*.sgmodule (excluding external #!url= modules)
 
 Behavior:
+  - Runs lightweight static checks on staged files (and supports `--lint` on all tracked files):
+    - Trailing whitespace (error)
+    - IP-CIDR / IP-CIDR6 / GEOIP rules missing `no-resolve` (error)
+    - [Script] entries using unbounded `max-size=0` or `max-size=-1` (error)
+    - Incompatible Surge syntax: active [Body Rewrite], remote `data-type=file`, or 302 to raw.githubusercontent.com (error)
+    - Duplicate hostnames inside a module's [MITM] line (error)
+    - Invalid regex patterns in [URL Rewrite], [Map Local], or [Script] (error)
+    - Duplicate rule entries or possible orphan MITM hostnames (warning)
   - Adds/updates `# Updated: YYYY-MM-DD HH:MM` (local time)
     - In .ini / .list: Line 1
     - In .module / .sgmodule: placed AFTER all `#!...` metadata lines so
@@ -16,7 +24,9 @@ Behavior:
     and preserving upstream `#!date=` metadata untouched
   - Skips refreshing modified files whose only staged diff is the timestamp itself
   - Handles partial staging safely without staging unstaged hunks
-  - Set SKIP_TIMESTAMP_HOOK=1 to bypass
+  - Env overrides:
+    - Set SKIP_TIMESTAMP_HOOK=1 to bypass timestamp updates
+    - Set SKIP_STATIC_CHECKS=1 to bypass static anti-regression checks
 """
 
 import datetime
@@ -289,15 +299,199 @@ def stage_blob(rel_path: str, mode: str, data: bytes) -> None:
     run_git(["update-index", "--cacheinfo", f"{mode},{oid},{rel_path}"])
 
 
-def run_pre_commit() -> int:
-    if os.environ.get("SKIP_TIMESTAMP_HOOK") == "1":
-        return 0
+def lint_text(rel_path: str, text: str) -> Tuple[List[str], List[str]]:
+    """Run static anti-regression checks on a ToolBox config, rule list, or module."""
+    errors: List[str] = []
+    warnings: List[str] = []
+    is_list = rel_path.startswith("Rules/") and rel_path.endswith(".list")
+    module = is_module_path(rel_path)
 
+    cur_section = "[Rule]" if is_list else None
+    seen_rules = set()
+    mitm_hosts: List[str] = []
+    pattern_lines: List[str] = []
+
+    for lineno, raw_line in enumerate(text.splitlines(), 1):
+        if raw_line and raw_line != raw_line.rstrip(" \t"):
+            errors.append(f"{rel_path}:{lineno}: trailing whitespace")
+
+        s = raw_line.strip()
+        if not s or s.startswith("#") or s.startswith(";"):
+            continue
+
+        if SECTION_RE.match(s):
+            cur_section = s
+            if cur_section == "[Body Rewrite]":
+                errors.append(
+                    f"{rel_path}:{lineno}: active [Body Rewrite] is not supported by Shadowrocket"
+                )
+            continue
+
+        if cur_section == "[Rule]":
+            upper = s.upper()
+            if (
+                upper.startswith("IP-CIDR,")
+                or upper.startswith("IP-CIDR6,")
+                or upper.startswith("GEOIP,")
+            ) and "no-resolve" not in s.lower():
+                errors.append(
+                    f"{rel_path}:{lineno}: IP/GEOIP rule missing 'no-resolve': {s}"
+                )
+            if s in seen_rules:
+                warnings.append(f"{rel_path}:{lineno}: duplicate rule entry: {s}")
+            seen_rules.add(s)
+
+        elif cur_section == "[URL Rewrite]":
+            pattern_lines.append(s)
+            parts = s.split()
+            if parts:
+                try:
+                    re.compile(parts[0])
+                except re.error as exc:
+                    errors.append(
+                        f"{rel_path}:{lineno}: invalid [URL Rewrite] regex ({exc})"
+                    )
+            if "raw.githubusercontent.com" in s and " 302" in s:
+                errors.append(
+                    f"{rel_path}:{lineno}: fragile 302 redirect to raw.githubusercontent.com"
+                )
+
+        elif cur_section == "[Map Local]":
+            pattern_lines.append(s)
+            parts = s.split()
+            if parts:
+                try:
+                    re.compile(parts[0])
+                except re.error as exc:
+                    errors.append(
+                        f"{rel_path}:{lineno}: invalid [Map Local] regex ({exc})"
+                    )
+            if "data-type=file" in s and (
+                'data="http://' in s or 'data="https://' in s
+            ):
+                errors.append(
+                    f"{rel_path}:{lineno}: remote URL in [Map Local] data-type=file"
+                )
+
+        elif cur_section == "[Script]":
+            pattern_lines.append(s)
+            if re.search(r"max-size\s*=\s*(0|-1)\b", s):
+                errors.append(
+                    f"{rel_path}:{lineno}: unbounded script buffer (max-size=0/-1 risks iOS OOM)"
+                )
+            m_pat = re.search(r"pattern\s*=\s*([^,]+)", s)
+            if m_pat:
+                try:
+                    re.compile(m_pat.group(1).strip())
+                except re.error as exc:
+                    errors.append(
+                        f"{rel_path}:{lineno}: invalid [Script] pattern regex ({exc})"
+                    )
+
+        elif cur_section == "[MITM]" and s.startswith("hostname"):
+            rhs = s.split("=", 1)[1].replace("%APPEND%", "")
+            hosts = [h.strip() for h in rhs.split(",") if h.strip()]
+            seen_hosts = set()
+            for h in hosts:
+                if h in seen_hosts:
+                    errors.append(
+                        f"{rel_path}:{lineno}: duplicate [MITM] hostname: {h}"
+                    )
+                seen_hosts.add(h)
+                mitm_hosts.append(h)
+
+    if module and mitm_hosts:
+        pat_blob = "\n".join(pattern_lines).replace("\\.", ".")
+        for h in mitm_hosts:
+            if h.startswith("-"):
+                continue
+            base = h.split(":", 1)[0].replace("*", "")
+            if not base:
+                continue
+            if base not in pat_blob:
+                parts = base.lstrip(".").split(".")
+                suffix = ".".join(parts[1:]) if len(parts) > 2 else base
+                if suffix not in pat_blob:
+                    warnings.append(
+                        f"{rel_path}: possible orphan [MITM] hostname (no matching rewrite/script): {h}"
+                    )
+
+    return errors, warnings
+
+
+def run_lint_all() -> int:
+    repo_root = get_repo_root()
+    os.chdir(repo_root)
+
+    patterns = [
+        "Configuration/*.ini",
+        "Rules/*.list",
+        "Modules/*.module",
+        "Modules/*.sgmodule",
+    ]
+    candidates: List[str] = []
+    for pat in patterns:
+        candidates.extend(sorted(glob.glob(pat)))
+
+    total_errors = 0
+    total_warnings = 0
+    checked = 0
+    for rel_path in candidates:
+        with open(rel_path, "rb") as f:
+            text = f.read().decode("utf-8", errors="replace")
+        if not should_track_file(rel_path, text):
+            continue
+        checked += 1
+        errs, warns = lint_text(rel_path, text)
+        for w in warns:
+            print(f"[lint][WARN]  {w}")
+        for e in errs:
+            print(f"[lint][ERROR] {e}")
+        total_errors += len(errs)
+        total_warnings += len(warns)
+
+    print(
+        f"[lint] Checked {checked} file(s): {total_errors} error(s), {total_warnings} warning(s)."
+    )
+    return 1 if total_errors else 0
+
+
+def run_pre_commit() -> int:
     repo_root = get_repo_root()
     os.chdir(repo_root)
 
     staged_files = get_staged_files()
     if not staged_files:
+        return 0
+
+    if os.environ.get("SKIP_STATIC_CHECKS") != "1":
+        lint_errors: List[str] = []
+        lint_warnings: List[str] = []
+        for rel_path in staged_files:
+            if not is_candidate_path(rel_path):
+                continue
+            _, staged_bytes = get_index_entry(rel_path)
+            try:
+                staged_text = staged_bytes.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+            if not should_track_file(rel_path, staged_text):
+                continue
+            errs, warns = lint_text(rel_path, staged_text)
+            lint_errors.extend(errs)
+            lint_warnings.extend(warns)
+        for w in lint_warnings:
+            print(f"[pre-commit][WARN]  {w}")
+        if lint_errors:
+            for e in lint_errors:
+                print(f"[pre-commit][ERROR] {e}", file=sys.stderr)
+            print(
+                "[pre-commit] Static checks failed. Fix errors or set SKIP_STATIC_CHECKS=1 to bypass.",
+                file=sys.stderr,
+            )
+            return 1
+
+    if os.environ.get("SKIP_TIMESTAMP_HOOK") == "1":
         return 0
 
     now_ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -414,6 +608,8 @@ def run_backfill_git() -> int:
 def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "--backfill-git":
         return run_backfill_git()
+    if len(sys.argv) > 1 and sys.argv[1] == "--lint":
+        return run_lint_all()
     return run_pre_commit()
 
 

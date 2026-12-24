@@ -1,5 +1,5 @@
-# Updated: 2026-12-23 21:19
-# 直连列表
+# Updated: 2026-12-24 16:14
+# 直连列表（单一真相源：已有专属模块/规则集管理的域名如番茄小说 fqnovel*、云闪付 95516.com 不在此重复）
 
 # 工具类
 
@@ -21,23 +21,17 @@ DOMAIN-SUFFIX,banjixiaoguanjia.com
 DOMAIN-SUFFIX,welife001.com
 # 停车平台
 DOMAIN-SUFFIX,bolink.club
-DOMAIN-SUFFIX,hikparking.com 
+DOMAIN-SUFFIX,hikparking.com
 DOMAIN-SUFFIX,tzzntc.com
 # 图书馆
 DOMAIN-SUFFIX,dataesb.com
 DOMAIN-SUFFIX,51awifi.com
 IP-CIDR,123.157.166.1/32,no-resolve
 IP-CIDR,10.28.200.254/32,no-resolve
-# 番茄小说
-DOMAIN-SUFFIX,fqnovel.com
-DOMAIN-SUFFIX,fqnovelpic.com
-DOMAIN-SUFFIX,fqnovelstatic.com
-DOMAIN-SUFFIX,fqnovelaudio.com
-DOMAIN-SUFFIX,fqnovelvod.com
 # 字节系静态资源 CDN
 DOMAIN-SUFFIX,bytegecko.com
 DOMAIN-SUFFIX,bytemaimg.com
-# 咸鱼
+# 闲鱼
 DOMAIN-SUFFIX,goofish.com
 # 上海市肺科医院
 DOMAIN-SUFFIX,ngarihealth.com
@@ -53,8 +47,6 @@ DOMAIN-SUFFIX,servicewechat.com
 
 # 我爱卡
 DOMAIN-SUFFIX,51credit.com
-# 云闪付
-DOMAIN-SUFFIX,95516.com
 # 交通银行
 DOMAIN-SUFFIX,bankcomm.com
 # 中国银行
@@ -79,4 +71,3 @@ DOMAIN-SUFFIX,weimaipay.com
 DOMAIN-SUFFIX,ysepay.com
 # 浙江农信银行
 DOMAIN-SUFFIX,zj96596.com
-

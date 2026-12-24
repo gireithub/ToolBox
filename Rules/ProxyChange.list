@@ -1,20 +1,9 @@
-# Updated: 2026-11-19 14:05
-# 代理改变列表
+# Updated: 2026-12-24 16:14
+# 代理改变列表（pan.baidu.com 已移回直连，Shadowrocket 直连同样支持 baiducloud.module 的 MITM）
 
-# 百度网盘接口（确保模块 MITM 生效，大文件下载 *.baidupcs.com 仍走后续直连）
-DOMAIN-SUFFIX,pan.baidu.com
-
-# Futu
+# Futu（已移除被 DOMAIN-SUFFIX,futunn.com / futufin.com 覆盖的冗余子域名）
 DOMAIN-SUFFIX,futunn.com
 DOMAIN-SUFFIX,moomoo.com
 DOMAIN-SUFFIX,futuholdings.com
 DOMAIN-SUFFIX,futuhk.com
 DOMAIN-SUFFIX,futufin.com
-DOMAIN-SUFFIX,qtcard.futunn.com
-DOMAIN-SUFFIX,qtcardfthk.futufin.com
-DOMAIN-SUFFIX,openapi.futunn.com
-DOMAIN-SUFFIX,api.futunn.com
-DOMAIN-SUFFIX,api5.futunn.com
-DOMAIN-SUFFIX,trade.futunn.com
-DOMAIN-SUFFIX,open-trade.futunn.com
-DOMAIN-SUFFIX,support.futunn.com

@@ -1,14 +1,23 @@
 # ToolBox
 
-My ShadowRocket Config: [MyConfig](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Configuration/MyConfig.ini) 
+自用 Shadowrocket 配置、分流规则与去广告模块合集（面向中国大陆 4G/5G + Wi-Fi 与 iOS 后台低内存长期运行场景优化）。
 
-1. 直连网络：[DirectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/DirectDomain.list) 
-2. 代理变换网络：[ProxyChange.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/ProxyChange.list) 
-3. HttpDNS 拦截：[HttpDNS.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/HttpDNS.list) 
+## 配置文件（Configuration）
+
+- **IPv4 主力配置**：[MyConfig.ini](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Configuration/MyConfig.ini) — 零 DNS 泄露、拦截 HttpDNS / QUIC / DoT / DoQ、原生 `DOMAIN-SET` 哈希匹配控内存
+- **IPv6 备用配置**：[MyConfig&ipv6.ini](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Configuration/MyConfig%26ipv6.ini) — 与 `MyConfig.ini` 同步架构与防泄露参数，额外启用 IPv6 代理并补齐 IPv6 本地排除路由
+
+## 自维护规则（Rules）
+
+1. 直连网络：[DirectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/DirectDomain.list) — 国内高频自维护直连域名（单一真相源，不与专属模块重复）
+2. 代理变换网络：[ProxyChange.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/ProxyChange.list) — 指定强制走代理的业务域名（如富途）
+3. HttpDNS 拦截：[HttpDNS.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/HttpDNS.list) — 拦截主流 App 的 HttpDNS 域名与 IP，防止绕过分流与模块 MITM
 
 ## 模块列表（Modules）
 
-1. YouTube：[YouTube.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module) — 去广告、画中画/后台、字幕与歌词翻译
+> 所有自维护带 `[Script]` 模块均已配置合理的 `max-size` 与 `timeout` 内存/超时上限，防止 iOS VPN 扩展因大响应体缓存触发 OOM 闪退。
+
+1. YouTube：[YouTube.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/YouTube.module) — 极简高性能去广告、画中画与后台播放（仅解密 `youtubei.googleapis.com`，修复隐形 debug 参数并配合低延迟分流）
 2. 支付宝小程序：[alipayAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/alipayAdBlock.module) — 拦截支付宝小程序广告（需清缓存生效）
 3. 百度云：[baiducloud.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/baiducloud.module) — 解锁视频倍速播放
 4. 班级小管家：[banjixiaoguanjia.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/banjixiaoguanjia.module) — 去除开屏与第三方聚合广告 SDK
@@ -22,8 +31,15 @@ My ShadowRocket Config: [MyConfig](https://raw.githubusercontent.com/gireithub/T
 12. 拼多多：[pdd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module) — 去除开屏与弹窗广告
 13. 淘宝：[taobao.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/taobao.module) — 去除开屏与信息流广告
 14. 云闪付：[unionpay.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/unionpay.module) — 去除开屏与弹窗广告
-15. 微信小程序：[wechatAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module) — 拦截微信小程序广告（需清缓存生效）
+15. 微信小程序：[wechatAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module) — 精简重构版：微信官方底层 + 餐饮/快递/出行/商超高频小程序去广告（已剔除金融类 MITM、修复冲突与误杀）
 16. 小红书：[xiaohongshu.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/xiaohongshu.module) — 去除开屏与信息流广告
+
+## 仓库校验（Pre-commit Hook）
+
+```bash
+# 手动对全仓配置、规则与模块执行静态防退化检查
+python3 .githooks/pre-commit --lint
+```
 
 # 重要声明
 

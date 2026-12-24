@@ -1,5 +1,5 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module
-#!name=美团 v261202.1920
+#!name=美团 v261224.1614
 #!desc=去除开屏与页面广告
 #!openUrl=https://apps.apple.com/app/id423084029
 #!bundleId=com.meituan.imeituan
@@ -11,7 +11,7 @@
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/meituan.png
 #!date=2026-08-31
 
-# Updated: 2026-12-02 19:20
+# Updated: 2026-12-24 16:14
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/M/%E7%BE%8E%E5%9B%A2/meituan.sgmodule
 
 [Rule]
@@ -54,7 +54,7 @@ DOMAIN-KEYWORD, dnspod.meituan.httpdns, REJECT
 ^https?:\/\/portal-portm\.meituan\.com\/horn_ios data-type=json data="{}" status-code=200
 
 [Script]
-meituan = type=http-response,pattern=^https?:\/\/p\d\.meituan\.net\/linglong\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/meituan.js
+meituan = type=http-response,pattern=^https?:\/\/p\d\.meituan\.net\/linglong\/,requires-body=1,max-size=524288,timeout=10,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/meituan.js
 
 [MITM]
 # 已移除 flowplus.meituan.net（上方 [Rule] 已整域名 REJECT，无需 MITM）

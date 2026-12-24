@@ -1,5 +1,5 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module
-#!name=拼多多 v261202.1920
+#!name=拼多多 v261224.1614
 #!desc=去除开屏与弹窗广告
 #!openUrl=https://apps.apple.com/app/id1044283059
 #!bundleId=com.xunmeng.pinduoduo
@@ -11,7 +11,7 @@
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/pdd.png
 #!date=2026-07-25
 
-# Updated: 2026-12-02 19:20
+# Updated: 2026-12-24 16:14
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/P/%E6%8B%BC%E5%A4%9A%E5%A4%9A/pdd.sgmodule
 
 [Rule]
@@ -73,8 +73,8 @@ DOMAIN, m.pinduoduo.net, REJECT
 ^https?:\/\/api\.pinduoduo\.com\/api\/pdd_live_moore_main_lego data-type=json data="{}" status-code=200
 
 [Script]
-pdd-1 = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
-pdd-2 = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/\w+\/hub,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+pdd-1 = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render,requires-body=1,max-size=524288,timeout=10,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
+pdd-2 = type=http-response,pattern=^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/\w+\/hub,requires-body=1,max-size=524288,timeout=10,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/pdd.js
 
 [MITM]
 hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com
