@@ -1,11 +1,11 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/DWG-FastView.module
-#!name=浩辰CAD看图王 v261203.0844
-#!desc=去除开屏广告、视频广告与横幅广告
+#!name=浩辰CAD看图王 v261224.1813
+#!desc=去除开屏广告、视频广告与横幅广告，业务域名直连提速
 #!author=LOWERTOP
 #!homepage=https://github.com/LOWERTOP/Shadowrocket-First
 #!icon=https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/img/CAD.png
 
-# Updated: 2026-12-03 08:44
+# Updated: 2026-12-24 18:13
 # Upstream URL: https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/DWG-FastView.sgmodule
 
 [Rule]
@@ -13,6 +13,7 @@
 DOMAIN,metrical.gstarcad.com,REJECT
 # AppLovin - 移动广告
 DOMAIN-SUFFIX,applovin.com,REJECT
+DOMAIN-SUFFIX,applvn.com,REJECT
 # Liftoff (Vungle) - 移动视频广告
 DOMAIN-SUFFIX,vungle.com,REJECT
 DOMAIN-SUFFIX,chinaliftoff-creatives.io,REJECT
@@ -41,6 +42,7 @@ DOMAIN-SUFFIX,mosspf.cn,REJECT
 DOMAIN-SUFFIX,mossru.com,REJECT
 # TradPlus - 移动广告聚合
 DOMAIN-SUFFIX,tradplusad.com,REJECT
+DOMAIN-SUFFIX,tpvisim.com,REJECT
 # TopOn (AnyThink) - 广告聚合
 DOMAIN-SUFFIX,anythinktech.com,REJECT
 DOMAIN-SUFFIX,toponad.com,REJECT
@@ -49,6 +51,7 @@ DOMAIN-SUFFIX,rayjump.com,REJECT
 # Smadex - 移动广告
 DOMAIN-SUFFIX,smadex.com,REJECT
 # InMobi - 广告
+DOMAIN-SUFFIX,inmobi.com,REJECT
 DOMAIN-SUFFIX,inmobicdn.net,REJECT
 # Maticoo - 广告
 DOMAIN-SUFFIX,maticooads.com,REJECT
@@ -73,6 +76,8 @@ DOMAIN,ep7.facebook.com,REJECT
 DOMAIN,ad-host-backup-america.oss-us-west-1.aliyuncs.com,REJECT
 # 反作弊日志上报
 DOMAIN-SUFFIX,puata.info,REJECT
+# MobTech / 聚合广告配置
+DOMAIN-SUFFIX,flysleep.cn,REJECT
 # 以下域名全局拦截易误杀其他 App 业务（如 ShareSDK 登录/分享、Deep Link 跳转、友盟推送），默认注释
 ;DOMAIN-SUFFIX,mob.com,REJECT
 ;DOMAIN-SUFFIX,adjust.com,REJECT
@@ -83,9 +88,13 @@ DOMAIN-SUFFIX,puata.info,REJECT
 ;DOMAIN-SUFFIX,umeng.com,REJECT
 ;DOMAIN-SUFFIX,umengcloud.com,REJECT
 
-[URL Rewrite]
-# 广告配置接口（需 MITM，适用于国际版 engsapi.dwgfastview.com）
-^https?:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/adSetting - reject
+# 浩辰国际版正常业务直连（位于上方 REJECT 之后；enocfs 与 common-pro-us-public 经阿里云 CDN 落地国内节点，Shadowrocket 直连同样支持下方 MITM）
+DOMAIN-SUFFIX,dwgfastview.com,DIRECT
+
+[Map Local]
+# 广告配置与推广消息接口返回空 JSON 200（需 MITM，压低 App 拿不到配置后的内置广告瀑布流重试风暴）
+^https?:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/adSetting data-type=json data="{}" status-code=200
+^https?:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/getUserMsg data-type=json data="{}" status-code=200
 
 [MITM]
 hostname = %APPEND% engsapi.dwgfastview.com

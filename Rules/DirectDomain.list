@@ -1,4 +1,4 @@
-# Updated: 2026-12-24 16:14
+# Updated: 2026-12-24 18:13
 # 直连列表（单一真相源：已有专属模块/规则集管理的域名如番茄小说 fqnovel*、云闪付 95516.com 不在此重复）
 
 # 工具类
@@ -42,6 +42,21 @@ DOMAIN-SUFFIX,teambition.com
 DOMAIN-SUFFIX,weixin.qq.com
 DOMAIN-SUFFIX,mp.weixin.qq.com
 DOMAIN-SUFFIX,servicewechat.com
+# 腾讯云 IM（修复 shortconn.im.qcloud.com 被上游列表误分流到代理导致的路由分裂）
+DOMAIN-SUFFIX,im.qcloud.com
+# Outlook 邮件与微软 OAuth 登录认证（精准直连固定本地 IP，避开代理机房 IP 与跨区跳变触发的每日重登风控）
+DOMAIN-SUFFIX,hotmail.com
+DOMAIN-SUFFIX,outlook.com
+DOMAIN,outlook.live.com
+DOMAIN,outlook.office365.com
+DOMAIN,outlook.office.com
+DOMAIN,outlook.cloud.microsoft
+DOMAIN,login.live.com
+DOMAIN,account.live.com
+DOMAIN,login.microsoftonline.com
+DOMAIN-SUFFIX,msauth.net
+DOMAIN-SUFFIX,msftauth.net
+DOMAIN,auth.gfx.ms
 
 # 银行类
 
