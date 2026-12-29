@@ -11,7 +11,8 @@
 
 1. 直连网络：[DirectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/DirectDomain.list) — 国内高频自维护直连域名（单一真相源，不与专属模块重复）
 2. 代理变换网络：[ProxyChange.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/ProxyChange.list) — 指定强制走代理的业务域名（如富途）
-3. HttpDNS 拦截：[HttpDNS.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/HttpDNS.list) — 拦截主流 App 的 HttpDNS 域名与 IP，防止绕过分流与模块 MITM
+3. 全局拦截网络：[RejectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/RejectDomain.list) — 稳妥低误杀自维护广告与遥测拦截（补齐 AWAvenue 盲区，拦截误走代理的遥测域）
+4. HttpDNS 拦截：[HttpDNS.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/HttpDNS.list) — 拦截主流 App 的 HttpDNS 域名与 IP，防止绕过分流与模块 MITM
 
 ## 模块列表（Modules）
 
@@ -27,12 +28,13 @@
 8. 番茄小说：[fanqie.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/fanqie.module) — 去除开屏与阅读页广告、拦截短剧视频流与日志上报，番茄业务直连
 9. 富途牛牛：[futunn.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/futunn.module) — 去除开屏与信息流广告
 10. 闲鱼：[goofish.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/goofish.module) — 去除开屏与信息流广告
-11. 美团：[meituan.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module) — 去除开屏与页面广告
-12. 拼多多：[pdd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module) — 去除开屏与弹窗广告
-13. 淘宝：[taobao.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/taobao.module) — 去除开屏与信息流广告
-14. 云闪付：[unionpay.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/unionpay.module) — 去除开屏与弹窗广告
-15. 微信小程序：[wechatAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module) — 精简重构版：微信官方底层 + 餐饮/快递/出行/商超高频小程序去广告（已剔除金融类 MITM、修复冲突与误杀）
-16. 小红书：[xiaohongshu.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/xiaohongshu.module) — 去除开屏与信息流广告
+11. 京东：[jd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/jd.module) — 去除开屏、弹窗与首页信息流广告（已剔除高误杀域名并限制脚本内存上限）
+12. 美团：[meituan.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module) — 去除开屏与页面广告
+13. 拼多多：[pdd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module) — 去除开屏与弹窗广告
+14. 淘宝：[taobao.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/taobao.module) — 去除开屏与信息流广告
+15. 云闪付：[unionpay.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/unionpay.module) — 去除开屏与弹窗广告
+16. 微信小程序：[wechatAdBlock.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module) — 精简重构版：微信官方底层 + 餐饮/快递/出行/商超高频小程序去广告（已剔除金融类 MITM、修复冲突与误杀）
+17. 小红书：[xiaohongshu.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/xiaohongshu.module) — 去除开屏与信息流广告
 
 ## 仓库校验（Pre-commit Hook）
 
