@@ -1,86 +1,27 @@
-# Updated: 2026-12-29 08:21
-# 直连列表（单一真相源：仅保留未被 China_Domain.list / .cn / Lan.list / 专属模块覆盖，或被 gfw.txt 子域误命中的国内域名）
+# Updated: 2026-12-30 08:11
+# 直连列表（单一真相源：仅保留未被 Loyalsoldier/direct.txt / .cn / Lan.list 覆盖，或会被上方代理规则误截流的域名）
 
-# 工具类
-
-# 围棋
-DOMAIN-SUFFIX,101weiqi.com
-# 规范
-DOMAIN-SUFFIX,1190119.com
-# 19 楼
-DOMAIN-SUFFIX,19lou.com
-# 中石化
-DOMAIN-SUFFIX,95105888.com
-DOMAIN-SUFFIX,ejoy365.com
-# 英语听力
-DOMAIN-SUFFIX,aboboo.com
-# 班级小管家
-DOMAIN-SUFFIX,banjixiaoguanjia.com
-DOMAIN-SUFFIX,welife001.com
-# 停车平台
-DOMAIN-SUFFIX,bolink.club
-DOMAIN-SUFFIX,hikparking.com
-DOMAIN-SUFFIX,tzzntc.com
-# 图书馆
-DOMAIN-SUFFIX,dataesb.com
-DOMAIN-SUFFIX,51awifi.com
-# 字节系静态资源 CDN
-DOMAIN-SUFFIX,bytemaimg.com
-# 上海市肺科医院
-DOMAIN-SUFFIX,ngarihealth.com
+# 基础安全与防误截流（置于 Apple.list 与 gfw.txt 之前）
+# DigiCert 证书 OCSP/CRL 校验直连（避免被下方 Apple.list 误拉去美区 VPS）
+DOMAIN-SUFFIX,digicert.com
 # 腾讯云 IM（修复 shortconn.im.qcloud.com 被上游 gfw.txt 误分流到代理导致的路由分裂）
 DOMAIN-SUFFIX,im.qcloud.com
 
-# 银行类
-
-# 银联商务
-DOMAIN-SUFFIX,chinaums.com
-# 微脉商城
-DOMAIN-SUFFIX,myweimai.com
-# 工商银行
-DOMAIN-SUFFIX,ofpay.com
-# 台州银行
-DOMAIN-SUFFIX,tzbank.com
+# 本地生活 / 银行 / 支付（未被 Loyalsoldier/direct.txt 收录）
+# 台州停车平台
+DOMAIN-SUFFIX,tzzntc.com
 # 台州泰隆银行
 DOMAIN-SUFFIX,tztlcb.com
 # 微脉支付
 DOMAIN-SUFFIX,weimaipay.com
-# 浙江农信银行
-DOMAIN-SUFFIX,zj96596.com
 
-# 电商类（仅补齐未被 China_Domain.list 与 .cn 覆盖的国内电商核心域与 CDN，避免 no-resolve 架构下误落入 FINAL,PROXY）
-
-# 阿里系（盒马）
-DOMAIN-SUFFIX,freshippo.com
-# 京东系（京东到家 / 京东健康）
-DOMAIN-SUFFIX,jddj.com
+# 电商与静态资源 CDN（未被 Loyalsoldier/direct.txt 收录）
+# 京东健康
 DOMAIN-SUFFIX,jdhealth.com
-# 拼多多（UGC 与静态资源 CDN）
-DOMAIN-SUFFIX,pddugc.com
+# 拼多多静态资源 CDN
 DOMAIN-SUFFIX,pddstatic.com
-# 小红书（短链分享）
-DOMAIN-SUFFIX,xhslink.com
-# 抖音电商（抖店 / 商品 CDN / 抖音支付；bytemaimg.com 已在上方字节系收录）
-DOMAIN-SUFFIX,jinritemai.com
-DOMAIN-SUFFIX,ecombdimg.com
-DOMAIN-SUFFIX,ecombdstatic.com
-DOMAIN-SUFFIX,douyinpay.com
-# 唯品会（图片 CDN / 支付 / 主站；vip.com 已在 China_Domain.list）
-DOMAIN-SUFFIX,vipstatic.com
-DOMAIN-SUFFIX,appsimg.com
-DOMAIN-SUFFIX,vpal.com
-DOMAIN-SUFFIX,vipshop.com
-# 得物（全系核心域名未被 China_Domain.list 收录）
-DOMAIN-SUFFIX,dewu.com
-DOMAIN-SUFFIX,poizon.com
-DOMAIN-SUFFIX,shizhuang-inc.com
-DOMAIN-SUFFIX,shizhuang-inc.net
-DOMAIN-SUFFIX,dewucdn.com
-DOMAIN-SUFFIX,duapp.com
-# 山姆 / 沃尔玛中国（.cn 域名已由 DOMAIN-SUFFIX,cn,DIRECT 覆盖）
+# 山姆 / 沃尔玛中国
 DOMAIN-SUFFIX,wal-martchina.com
 DOMAIN-SUFFIX,wm-china.com
-# 什么值得买（smzdm.com / zdmimg.com 已在 China_Domain.list）
+# 什么值得买
 DOMAIN-SUFFIX,dmzdm.com
-# 爱回收
-DOMAIN-SUFFIX,aihuishou.com

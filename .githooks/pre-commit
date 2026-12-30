@@ -419,6 +419,27 @@ def lint_text(rel_path: str, text: str) -> Tuple[List[str], List[str]]:
     return errors, warnings
 
 
+def lint_external_module(rel_path: str, text: str) -> List[str]:
+    """Emit non-blocking advisory warnings for external #!url= modules."""
+    warnings: List[str] = []
+    errs, warns = lint_text(rel_path, text)
+    for item in errs + warns:
+        warnings.append(f"[external] {item}")
+    cur_section = None
+    for lineno, raw_line in enumerate(text.splitlines(), 1):
+        s = raw_line.strip()
+        if not s or s.startswith("#") or s.startswith(";"):
+            continue
+        if SECTION_RE.match(s):
+            cur_section = s
+            continue
+        if cur_section == "[Script]" and "timeout=" not in s:
+            warnings.append(
+                f"[external] {rel_path}:{lineno}: [Script] entry missing explicit timeout="
+            )
+    return warnings
+
+
 def run_lint_all() -> int:
     repo_root = get_repo_root()
     os.chdir(repo_root)
@@ -439,6 +460,12 @@ def run_lint_all() -> int:
     for rel_path in candidates:
         with open(rel_path, "rb") as f:
             text = f.read().decode("utf-8", errors="replace")
+        if is_module_path(rel_path) and is_external_module(text):
+            ext_warns = lint_external_module(rel_path, text)
+            for w in ext_warns:
+                print(f"[lint][WARN]  {w}")
+            total_warnings += len(ext_warns)
+            continue
         if not should_track_file(rel_path, text):
             continue
         checked += 1
@@ -474,6 +501,9 @@ def run_pre_commit() -> int:
             try:
                 staged_text = staged_bytes.decode("utf-8")
             except UnicodeDecodeError:
+                continue
+            if is_module_path(rel_path) and is_external_module(staged_text):
+                lint_warnings.extend(lint_external_module(rel_path, staged_text))
                 continue
             if not should_track_file(rel_path, staged_text):
                 continue

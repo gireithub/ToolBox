@@ -9,10 +9,11 @@
 
 ## 自维护规则（Rules）
 
-1. 直连网络：[DirectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/DirectDomain.list) — 国内高频自维护直连域名（单一真相源，不与专属模块重复）
-2. 代理变换网络：[ProxyChange.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/ProxyChange.list) — 指定强制走代理的业务域名（如富途）
+1. 直连网络：[DirectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/DirectDomain.list) — 精简自维护直连域名（仅保留未被 `Loyalsoldier/direct.txt` / `.cn` / `Lan.list` 覆盖或防上方规则误截流的域名，如 DigiCert OCSP 与 `im.qcloud.com`）
+2. 代理变换网络：[ProxyChange.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/ProxyChange.list) — 高优先级强制走代理模板（当前为空已在主配置中默认注释，需临时拉回代理时添加域名并取消配置注释即可）
 3. 全局拦截网络：[RejectDomain.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/RejectDomain.list) — 稳妥低误杀自维护广告与遥测拦截（补齐 AWAvenue 盲区，拦截误走代理的遥测域）
 4. HttpDNS 拦截：[HttpDNS.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/HttpDNS.list) — 拦截主流 App 的 HttpDNS 域名与 IP，防止绕过分流与模块 MITM
+5. Meta 全家桶：[Meta.list](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Rules/Meta.list) — 精简自维护 Meta 生态分流（Muse / Meta AI / Facebook / Messenger / Instagram / Threads / WhatsApp / Oculus + 官方 AS32934 IPv4/IPv6）
 
 ## 模块列表（Modules）
 
