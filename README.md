@@ -30,7 +30,7 @@
 9. 富途牛牛：[futunn.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/futunn.module) — 去除开屏与信息流广告
 10. 闲鱼：[goofish.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/goofish.module) — 去除开屏与信息流广告
 11. 京东：[jd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/jd.module) — 去除开屏、弹窗与首页信息流广告（已剔除高误杀域名并限制脚本内存上限）
-12. 美团：[meituan.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module) — 去除开屏与页面广告
+12. 美团：[meituan.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module) — 去除开屏与页面广告（已放行 Horn 动态配置、团购推荐、优惠券卡片及布局域以防误杀美团/大众点评优惠与套餐）
 13. 拼多多：[pdd.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/pdd.module) — 去除开屏与弹窗广告
 14. 淘宝：[taobao.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/taobao.module) — 去除开屏与信息流广告
 15. 云闪付：[unionpay.module](https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/unionpay.module) — 去除开屏与弹窗广告

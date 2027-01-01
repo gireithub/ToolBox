@@ -1,5 +1,5 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/wechatAdBlock.module
-#!name=微信小程序 v261224.1614
+#!name=微信小程序 v270101.1716
 #!desc=微信官方底层与高频小程序去广告（融合上游精简重构：已剔除金融类 MITM、修复冲突与误杀、统一脚本内存上限）
 #!author=zirawell[https://github.com/zirawell]
 #!tag=去广告
@@ -9,7 +9,7 @@
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/Filter/AdBlock.png
 #!date=2026-12-02 13:04:17
 
-# Updated: 2026-12-24 16:14
+# Updated: 2027-01-01 17:16
 # Upstream References:
 #   - https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/All/wechatAdBlock.sgmodule
 #   - https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/split/partW/WeChatOfficialAccount.srmodule
@@ -17,7 +17,7 @@
 # 重构说明：
 #   1. 保留：微信官方底层（流量主/公众号/朋友圈）、外卖餐饮茶饮、快递物流、出行停车酒旅、商超零售生活工具
 #   2. 剔除：金融/银行/支付类域名与脚本（招行/交行/建行/工行/人保/财付通/美团金融/汇付/天府通），缩小敏感流量 MITM 暴露面
-#   3. 修复：移除美团 index/aggregate 的远程 Map Local（消除与 meituanwm-2 脚本冲突）、移除极兔全站误杀、移除横店 302 跳转 GitHub、剔除与 didi.module 重复规则及孤立 MITM
+#   3. 修复：移除美团 index/aggregate 的远程 Map Local（消除与 meituanwm-2 脚本冲突）、放行点评 Lion 配置中心与美团小程序「我的」福利资源位、移除极兔全站误杀、移除横店 302 跳转 GitHub、剔除与 didi.module 重复规则及孤立 MITM
 #   4. 性能：全量脚本补齐 max-size=524288 与 timeout=10，防 iOS NetworkExtension 内存超限 OOM
 
 [Rule]
@@ -101,10 +101,12 @@ DOMAIN-SUFFIX, ad.duoduo.link, REJECT
 ^https?:\/\/cdb\.meituan\.com\/marketing\/source\/getPageSlotList data-type=json data="{}" status-code=200
 ^https?:\/\/peppermall\.meituan\.com\/user\/popup\/list data-type=json data="{}" status-code=200
 ^https?:\/\/rms\.meituan\.com\/api\/v\d\/rmsmina\/c\/selectpopuptoshow data-type=json data="{}" status-code=200
-^https?:\/\/web\.meituan\.com\/api\/miniprogram\/my\/(?:novelZone|resources) data-type=json data="{}" status-code=200
+# 已收窄：放行 my/resources（「我的」页券/福利资源位），仅拦截 novelZone 小说广告
+^https?:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone data-type=json data="{}" status-code=200
 ^https?:\/\/web\.meituan\.com\/newUser\/returnMoney\/popWindow data-type=json data="{}" status-code=200
 ^https?:\/\/mapi\.dianping\.com\/mapi\/mgw\/growth\/clipboardquery data-type=json data="{}" status-code=200
-^https?:\/\/m\.dianping\.com\/an\/gear\/dpmapp\/api\/readLionConfig\/config data-type=json data="{}" status-code=200
+# 已注释高误杀置空：readLionConfig 为大众点评动态配置中心，返回空 {} 易导致功能开关与优惠/套餐展示异常
+;^https?:\/\/m\.dianping\.com\/an\/gear\/dpmapp\/api\/readLionConfig\/config data-type=json data="{}" status-code=200
 ^https?:\/\/m\.dianping\.com\/mapi\/mgw\/growth\/queryhaima data-type=json data="{}" status-code=200
 ^https?:\/\/m\.dianping\.com\/wxmapi\/shop\/friendslike data-type=json data="{}" status-code=200
 ^https?:\/\/waimai-guide\.ele\.me\/h5\/mtop\.alsc\.eleme\.homepage\.miniapp\.popup data-type=json data="{}" status-code=200

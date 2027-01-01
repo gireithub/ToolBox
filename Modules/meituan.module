@@ -1,5 +1,5 @@
 #!url=https://raw.githubusercontent.com/gireithub/ToolBox/refs/heads/main/Modules/meituan.module
-#!name=美团 v261224.1614
+#!name=美团 v270101.1716
 #!desc=去除开屏与页面广告
 #!openUrl=https://apps.apple.com/app/id423084029
 #!bundleId=com.meituan.imeituan
@@ -11,14 +11,15 @@
 #!icon=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/meituan.png
 #!date=2026-08-31
 
-# Updated: 2026-12-24 16:14
+# Updated: 2027-01-01 17:16
 # Upstream URL: https://raw.githubusercontent.com/zirawell/R-Store/refs/heads/main/Rule/Surge/Adblock/App/M/%E7%BE%8E%E5%9B%A2/meituan.sgmodule
 
 [Rule]
-IP-CIDR, 103.37.155.60/32, REJECT, no-resolve
-DOMAIN, flowplus.meituan.net, REJECT
+# 已注释高误杀规则：共享硬编码 IP、动态流组件 CDN（flowplus 改为下方仅按 linglong 精准拦截开屏）与动态布局域，避免美团/大众点评优惠与套餐卡片缺失
+;IP-CIDR, 103.37.155.60/32, REJECT, no-resolve
+;DOMAIN, flowplus.meituan.net, REJECT
 DOMAIN, hlx.meituan.com, REJECT
-DOMAIN, layout.meituan.net, REJECT
+;DOMAIN, layout.meituan.net, REJECT
 DOMAIN, httpdnsmultiapi.meituan.com, REJECT
 DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
 DOMAIN-SUFFIX, httpdns.meituan.com, REJECT
@@ -26,6 +27,7 @@ DOMAIN-SUFFIX, meituan.xn, REJECT
 DOMAIN-SUFFIX, meituan.yoga, REJECT
 DOMAIN-SUFFIX, meituangov.cn, REJECT
 DOMAIN-SUFFIX, wmlog.meituan.com, REJECT
+# 广告投放域（稳妥均衡默认保留；若仍发现搜索页带「推广」标签的商铺/特惠套餐偏少或点击无响应，可再注释以下两条）
 DOMAIN-SUFFIX, ad.e.waimai.sankuai.com, REJECT
 DOMAIN-SUFFIX, mads.meituan.com, REJECT
 DOMAIN-SUFFIX, d.meituan.net, REJECT
@@ -34,15 +36,16 @@ DOMAIN-KEYWORD, dnspod.meituan.httpdns, REJECT
 
 [URL Rewrite]
 ^https?:\/\/apimobile\.meituan\.com\/appupdate - reject
-^https?:\/\/apimobile\.meituan\.com\/group\/v\d\/recommend\/unity\/recommends - reject
-^https?:\/\/p\d\.meituan\.net\/(display|mmc)\/ - reject
+# 已注释高误杀重写：团购统一推荐接口、mmc/display 营销展示资源、waimai-alita 动态组件包、优惠券状态卡片与营销资源位
+;^https?:\/\/apimobile\.meituan\.com\/group\/v\d\/recommend\/unity\/recommends - reject
+;^https?:\/\/p\d\.meituan\.net\/(display|mmc)\/ - reject
 ^https?:\/\/www\.meituan\.com\/api\/v\d\/appstatus\? - reject
-^https?:\/\/s3plus\.meituan\.net\/v\d\/mss_\w+\/waimai-alita\/\w+\.zip$ - reject
+;^https?:\/\/s3plus\.meituan\.net\/v\d\/mss_\w+\/waimai-alita\/\w+\.zip$ - reject
 ^https?:\/\/s3plus\.meituan\.net\/v\d\/mss_\w+\/brandcpt - reject
-^https?:\/\/w\.meituan\.net\/v\d\/mss_\w+\/waimai-mach\/\d+\/\d+\/pt-im-(?:guider|coupon-card-stateful) - reject
-^https?:\/\/sqt\.meituan\.com\/s\/gateway\/mweb\/api\/marketingResource\/show - reject
-# 原 Surge Map Local (tiny-gif) 转换为 Shadowrocket reject-img
-^https?:\/\/img\.meituan\.net\/(adunion|display|midas)\/.+\.(gif|jpg)\.webp$ - reject-img
+;^https?:\/\/w\.meituan\.net\/v\d\/mss_\w+\/waimai-mach\/\d+\/\d+\/pt-im-(?:guider|coupon-card-stateful) - reject
+;^https?:\/\/sqt\.meituan\.com\/s\/gateway\/mweb\/api\/marketingResource\/show - reject
+# 原 Surge Map Local (tiny-gif) 转换为 Shadowrocket reject-img（已移除 display 避免误杀活动展示图）
+^https?:\/\/img\.meituan\.net\/(adunion|midas)\/.+\.(gif|jpg)\.webp$ - reject-img
 ^https?:\/\/img\.meituan\.net\/groceryimages\/\w+\.gif - reject-img
 ^https?:\/\/img\.meituan\.net\/groceryimages\/\w+\.png@220w_220h_1e_1l - reject-img
 ^https?:\/\/p\d\.meituan\.net\/movie\/.+?\.jpg\?may_covertWebp - reject-img
@@ -51,11 +54,12 @@ DOMAIN-KEYWORD, dnspod.meituan.httpdns, REJECT
 ^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/.+\.(?:gif|jpg|mp4) - reject-img
 
 [Map Local]
-^https?:\/\/portal-portm\.meituan\.com\/horn_ios data-type=json data="{}" status-code=200
+# 已注释高误杀置空：Horn 为美团/大众点评 iOS 全局动态配置中心，返回空 {} 会清空大量灰度开关与优惠/套餐模块展示策略
+;^https?:\/\/portal-portm\.meituan\.com\/horn_ios data-type=json data="{}" status-code=200
 
 [Script]
 meituan = type=http-response,pattern=^https?:\/\/p\d\.meituan\.net\/linglong\/,requires-body=1,max-size=524288,timeout=10,script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/meituan.js
 
 [MITM]
-# 已移除 flowplus.meituan.net（上方 [Rule] 已整域名 REJECT，无需 MITM）
-hostname = %APPEND% apimobile.meituan.com, img.meituan.net, p*.meituan.net, www.meituan.com, s3plus.meituan.net, w.meituan.net, portal-portm.meituan.com, sqt.meituan.com
+# 已移除不再需要的 w.meituan.net / portal-portm.meituan.com / sqt.meituan.com，并补回 flowplus.meituan.net 以精准拦截 linglong 开屏素材
+hostname = %APPEND% apimobile.meituan.com, flowplus.meituan.net, img.meituan.net, p*.meituan.net, www.meituan.com, s3plus.meituan.net
